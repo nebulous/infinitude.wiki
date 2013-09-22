@@ -1,4 +1,3 @@
-
 ###Infinity Touch
 SOC used is a SuperH (SH2A) architecture 7267 running at 144Mhz
 http://www.renesas.com/products/mpumcu/superh/sh7260/sh7266/device/R5S72670W144FP.jsp
@@ -14,4 +13,5 @@ It appears to handle encryption on board and have a SPI bus interface, so as a l
 It has a 14 pin H-UDI debug connector as well as at least one debug (ttl?) serial port broken out.
 All control apps seem to be based on Adobe AIR. Does it run Linux? Can it be rooted? Can the USB port be used for anything other than loading background images? Any ideas or knowledge welcome.
 
-<a href="http://imgur.com/HoHzQqA"><img src="http://i.imgur.com/HoHzQqA.jpg" title="Hosted by imgur.com" alt="" /></a>
+<a href="http://i.imgur.com/WNI1pYC.jpg"><img src="http://i.imgur.com/WNI1pYC.jpg" title="Front panel" /></a>
+<a href="http://imgur.com/HoHzQqA"><img src="http://i.imgur.com/HoHzQqA.jpg" title="Main board" alt="" /></a>
