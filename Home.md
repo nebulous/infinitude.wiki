@@ -1,4 +1,5 @@
 Device and protocol information
 
-[[RS485 Protocol]]
-[[REST Protocol]]
+* [[Infinity Touch]]
+* [[RS485 Protocol]]
+* [[REST Protocol]]
