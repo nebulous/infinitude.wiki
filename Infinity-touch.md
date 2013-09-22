@@ -1,4 +1,3 @@
-###Infinity Touch
 SOC used is a SuperH (SH2A) architecture 7267 running at 144Mhz
 http://www.renesas.com/products/mpumcu/superh/sh7260/sh7266/device/R5S72670W144FP.jsp
 
