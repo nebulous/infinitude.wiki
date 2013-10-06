@@ -1,0 +1,54 @@
+Frames are variable length, as defined in the packet header.  Frames are terminated with a CRC16 checksum, using the header and data for the checksum calculation.
+
+<table>
+  <tr>
+    <th colspan="7">Frame</th>
+  </tr>
+  <tr>
+    <th colspan="5">Header</th>
+    <th rowspan="2">Data</th>
+    <th rowspan="2">Checksum</th>
+  </tr>
+  <tr>
+    <th>2 bytes</th>
+    <th>2 bytes</th>
+    <th>1 byte</th>
+    <th>2 bytes</th>
+    <th>1 byte</th>
+  </tr>
+  <tr>
+    <td>Dest Address</td>
+    <td>Source Address</td>
+    <td>Length</td>
+    <td>Reserved</td>
+    <td>Function</td>
+    <th>0-255 bytes</th>
+    <th>2 bytes</th>
+  </tr>
+</table>
+
+It is possible that the source and destination addresses are only 1 byte, as it appears the second byte is always 0x01.  Also, the bytes markes as “?” are unknown as to their function.  They always are 0x00.
+
+Dest: Destination Device of the packet
+Src:  Source Device of the packet (where the response will be sent)
+Func: Function of the packet – read/write/etc (more detail to follow)
+Length: Length in bytes of the data to follow
+Checksum: CRC16 checksum on entire frame
+
+Typical Function Codes:
+===========================================================================================
+	0x06	Response
+		1 Byte Length, Data=0x00 – Seems to be an ACK to a write
+		Variable Length > 3 bytes – a response to a read request
+	0x0B	Read Request
+		3 byte Length, Data=register of data to get
+	0x0C	Write Request
+		Variable Length > 3 bytes
+		First 3 bytes of data are register to write
+		Following bytes are data to write
+	0x15	Error?
+		1 Byte Length, Data=0x0A
+		Not sure of this – think it is an error response
+
+In observation, Device 0x2001 always initiates a 0x0B or 0x0C, and the response is always 0x06 or 0x15.  There is an instance of Device 0x4001 sending a 0x0B function to 0x4101, but it is unknown what this is for, as there is no response.
+
