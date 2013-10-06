@@ -25,36 +25,36 @@ This is a list of possible tables.  Please add confirmed models to the right if 
 <tr><th>Device</th><th>Table</th><th>Name</th><th>Confirmed Models</th></tr>
  <tr><td>0E</td><td>0x3E</td><td>??</td><td>&nbsp;</td></tr>
  <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
- <tr><td>20</td><td>0x01</td><td>DEVCONFG</td><td>&nbsp;</td></tr>
- <tr><td>20</td><td>0x02</td><td>SYSTIME </td><td>&nbsp;</td></tr>
- <tr><td>20</td><td>0x03</td><td>RLCSMAIN</td><td>&nbsp;</td></tr>
- <tr><td>20</td><td>0x04</td><td>DELUXEUI</td><td>&nbsp;</td></tr>
- <tr><td>20</td><td>0x05</td><td>EVEREST </td><td>&nbsp;</td></tr>
- <tr><td>20</td><td>0x30</td><td>EECONFIG</td><td>&nbsp;</td></tr>
- <tr><td>20</td><td>0x31</td><td>DUI DATA</td><td>&nbsp;</td></tr>
- <tr><td>20</td><td>0x32</td><td>LCD CTRL</td><td>&nbsp;</td></tr>
- <tr><td>20</td><td>0x34</td><td>4 ZONE  </td><td>&nbsp;</td></tr>
- <tr><td>20</td><td>0x39</td><td>P MSCH  </td><td>&nbsp;</td></tr>
- <tr><td>20</td><td>0x3B</td><td>AI PARMS</td><td>&nbsp;</td></tr>
- <tr><td>20</td><td>0x3C</td><td>UI PARMS</td><td>&nbsp;</td></tr>
- <tr><td>20</td><td>0x3D</td><td>DISPDATA</td><td>&nbsp;</td></tr>
- <tr><td>20</td><td>0x3E</td><td>DCLEGACY</td><td>&nbsp;</td></tr>
- <tr><td>20</td><td>0x3F</td><td>WSAM CCN</td><td>&nbsp;</td></tr>
+ <tr><td>20</td><td>0x01</td><td>DEVCONFG</td><td>SYSTXBBUID01-B</td></tr>
+ <tr><td>20</td><td>0x02</td><td>SYSTIME </td><td>SYSTXBBUID01-B;</td></tr>
+ <tr><td>20</td><td>0x03</td><td>RLCSMAIN</td><td>SYSTXBBUID01-B</td></tr>
+ <tr><td>20</td><td>0x04</td><td>DELUXEUI</td><td>SYSTXBBUID01-B</td></tr>
+ <tr><td>20</td><td>0x05</td><td>EVEREST </td><td>SYSTXBBUID01-B</td></tr>
+ <tr><td>20</td><td>0x30</td><td>EECONFIG</td><td>SYSTXBBUID01-B</td></tr>
+ <tr><td>20</td><td>0x31</td><td>DUI DATA</td><td>SYSTXBBUID01-B</td></tr>
+ <tr><td>20</td><td>0x32</td><td>LCD CTRL</td><td>SYSTXBBUID01-B</td></tr>
+ <tr><td>20</td><td>0x34</td><td>4 ZONE  </td><td>SYSTXBBUID01-B</td></tr>
+ <tr><td>20</td><td>0x39</td><td>P MSCH  </td><td>SYSTXBBUID01-B</td></tr>
+ <tr><td>20</td><td>0x3B</td><td>AI PARMS</td><td>SYSTXBBUID01-B</td></tr>
+ <tr><td>20</td><td>0x3C</td><td>UI PARMS</td><td>SYSTXBBUID01-B;</td></tr>
+ <tr><td>20</td><td>0x3D</td><td>DISPDATA</td><td>SYSTXBBUID01-B</td></tr>
+ <tr><td>20</td><td>0x3E</td><td>DCLEGACY</td><td>SYSTXBBUID01-B</td></tr>
+ <tr><td>20</td><td>0x3F</td><td>WSAM CCN</td><td>SYSTXBBUID01-B</td></tr>
  <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
- <tr><td>50</td><td>0x01</td><td>DEVCONFG</td><td>&nbsp;</td></tr>
- <tr><td>50</td><td>0x02</td><td>SYSTIME </td><td>&nbsp;</td></tr>
- <tr><td>50</td><td>0x03</td><td>RLCSMAIN</td><td>&nbsp;</td></tr>
- <tr><td>50</td><td>0x05</td><td>TWOCACTY</td><td>&nbsp;</td></tr>
- <tr><td>50</td><td>0x3E</td><td>unknown - does not follow structure</td><td>&nbsp;</td></tr>
+ <tr><td>50</td><td>0x01</td><td>DEVCONFG</td><td>264AN</td></tr>
+ <tr><td>50</td><td>0x02</td><td>SYSTIME </td><td>264AN</td></tr>
+ <tr><td>50</td><td>0x03</td><td>RLCSMAIN</td><td>264AN</td></tr>
+ <tr><td>50</td><td>0x05</td><td>TWOCACTY</td><td>264AN</td></tr>
+ <tr><td>50</td><td>0x3E</td><td>unknown - does not follow structure</td><td>264AN</td></tr>
  <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
  <tr><td>51</td><td>0x01</td><td>??</td><td>&nbsp;</td></tr>
  <tr><td>51</td><td>0x03</td><td>??</td><td>&nbsp;</td></tr>
  <tr><td>51</td><td>0x06</td><td>??</td><td>&nbsp;</td>
  </tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
- <tr><td>40</td><td>0x01</td><td>DEVCONFG</td><td>&nbsp;</td></tr>
- <tr><td>40</td><td>0x02</td><td>SYSTIME </td><td>&nbsp;</td></tr>
- <tr><td>40</td><td>0x03</td><td>RLCSMAIN</td><td>&nbsp;</td></tr>
- <tr><td>40</td><td>0x04</td><td>VARSPEED</td><td></td></tr>
+ <tr><td>40</td><td>0x01</td><td>DEVCONFG</td><td>355CAV</td></tr>
+ <tr><td>40</td><td>0x02</td><td>SYSTIME </td><td>355CAV</td></tr>
+ <tr><td>40</td><td>0x03</td><td>RLCSMAIN</td><td>355CAV</td></tr>
+ <tr><td>40</td><td>0x04</td><td>VARSPEED</td><td>355CAV</td></tr>
  </tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
  <tr><td>60</td><td>0x03</td><td>??</td><td>&nbsp;</td></tr>
  <tr><td>60</td><td>0x34</td><td>??</td><td>&nbsp;</td></tr>
