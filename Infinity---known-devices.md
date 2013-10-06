@@ -15,7 +15,7 @@ This is a list of devices that are active on the bus, or were requested during i
  <tr><td>User Interfaces?</td><td>28</td><td>Zone 8 UI/SS?</td><td>&nbsp;</td></tr>
  <tr><td>Indoor Units</td><td>40</td><td>Furnace</td><td>Bryant 355CAV 3 Stage Heat, Var Fan</td></tr>
  <tr><td>Indoor Units</td><td>41</td><td>&nbsp;</td><td>&nbsp;</td></tr>
- <tr><td>Indoor Units</td><td>42</td><td>Fan Coil?</td><td>&nbsp;</td></tr>
+ <tr><td>Indoor Units</td><td>42</td><td>Fan Coil</td><td>FE4A Series</td></tr>
  <tr><td>Outdoor Units</td><td>50</td><td>HP/AC</td><td>Bryant 264AN 1 Stage HP</td></tr>
  <tr><td>Outdoor Units</td><td>51</td><td>&nbsp;</td><td>&nbsp;</td></tr>
  <tr><td>Other Devices</td><td>60</td><td>Air Purifier?</td><td>&nbsp;</td></tr>
