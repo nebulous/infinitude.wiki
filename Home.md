@@ -1,7 +1,7 @@
 Device and protocol information
 
 * [[Infinity Touch]]
-* [[RS485 Protocol]]
+* [[Infinity Protocol Main]]
 * [[REST Protocol]]
 
 Carrier supplied documents:
