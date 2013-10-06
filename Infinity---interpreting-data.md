@@ -12,7 +12,7 @@ We have discovered that the high byte of the register relates to a table, and th
 
 0021 - unknown
 The next 8 bytes are the name of the table = 53595354494d4520 is SYSTIME with a trailing space (ascii)
-00 19 relates to the size of the table (25 bytes)
+00 19 relates to the size of the table (25 bytes) 
 03 is the total number of rows in the table
 13 is the bytes of this row (in hex) and 01 is unknown
 03 is the bytes in the second row, and 03 is unknown
