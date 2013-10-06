@@ -1,6 +1,6 @@
 This is the main page for the protocol:
 
-Hardware
+[[Infinity Protocol Hardware]]
 Serial Protocol
 Interpreting Data
 Known Devices
