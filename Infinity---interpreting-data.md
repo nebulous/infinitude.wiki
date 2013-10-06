@@ -19,3 +19,34 @@ We have discovered that the high byte of the register relates to a table, and th
 * 03 is the bytes in the third row, and 03 is unknown.
 
 The first row of the table usually describes the structure of the table, with the exception of a few tables.  The byte following the row length (the last three lines in the list above) may relate to 01=table structure, 02=ascii data, 03=binary data.
+
+This is a list of possible tables.  Please add confirmed models to the right if it matches for your unit.
+<table>
+<tr><th>Device</th><th>Table</th><th>Name</th><th>Confirmed Models</th></tr>
+ <tr><td>20</td><td>0x01</td><td>DEVCONFG</td><td>&nbsp;</td></tr>
+ <tr><td>20</td><td>0x02</td><td>SYSTIME </td><td>&nbsp;</td></tr>
+ <tr><td>20</td><td>0x03</td><td>RLCSMAIN</td><td>&nbsp;</td></tr>
+ <tr><td>20</td><td>0x04</td><td>DELUXEUI</td><td>&nbsp;</td></tr>
+ <tr><td>20</td><td>0x05</td><td>EVEREST </td><td>&nbsp;</td></tr>
+ <tr><td>20</td><td>0x30</td><td>EECONFIG</td><td>&nbsp;</td></tr>
+ <tr><td>20</td><td>0x31</td><td>DUI DATA</td><td>&nbsp;</td></tr>
+ <tr><td>20</td><td>0x32</td><td>LCD CTRL</td><td>&nbsp;</td></tr>
+ <tr><td>20</td><td>0x34</td><td>4 ZONE  </td><td>&nbsp;</td></tr>
+ <tr><td>20</td><td>0x39</td><td>P MSCH  </td><td>&nbsp;</td></tr>
+ <tr><td>20</td><td>0x3B</td><td>AI PARMS</td><td>&nbsp;</td></tr>
+ <tr><td>20</td><td>0x3C</td><td>UI PARMS</td><td>&nbsp;</td></tr>
+ <tr><td>20</td><td>0x3D</td><td>DISPDATA</td><td>&nbsp;</td></tr>
+ <tr><td>20</td><td>0x3E</td><td>DCLEGACY</td><td>&nbsp;</td></tr>
+ <tr><td>20</td><td>0x3F</td><td>WSAM CCN</td><td>&nbsp;</td></tr>
+ <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+ <tr><td>50</td><td>0x01</td><td>DEVCONFG</td><td>&nbsp;</td></tr>
+ <tr><td>50</td><td>0x02</td><td>SYSTIME </td><td>&nbsp;</td></tr>
+ <tr><td>50</td><td>0x03</td><td>RLCSMAIN</td><td>&nbsp;</td></tr>
+ <tr><td>50</td><td>0x05</td><td>TWOCACTY</td><td>&nbsp;</td></tr>
+ <tr><td>50</td><td>0x3E</td><td>unknown - does not follow structure</td><td>&nbsp;</td></tr>
+ <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+ <tr><td>40</td><td>0x01</td><td>DEVCONFG</td><td>&nbsp;</td></tr>
+ <tr><td>40</td><td>0x02</td><td>SYSTIME </td><td>&nbsp;</td></tr>
+ <tr><td>40</td><td>0x03</td><td>RLCSMAIN</td><td>&nbsp;</td></tr>
+ <tr><td>40</td><td>0x04</td><td>VARSPEED</td><td></td></tr>
+</table>
