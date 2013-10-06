@@ -50,5 +50,5 @@ Typical Function Codes:
          1 Byte Length, Data=0x0A
          Not sure of this – think it is an error response
 
-In observation, Device 0x2001 always initiates a 0x0B or 0x0C, and the response is always 0x06 or 0x15.  There is an instance of Device 0x4001 sending a 0x0B function to 0x4101, but it is unknown what this is for, as there is no response.
+In observation, Device 0x2001 and 0x1F01 always initiates a 0x0B or 0x0C, and the response is always 0x06 or 0x15.  There is an instance of Device 0x4001 sending a 0x0B function to 0x4101, but it is unknown what this is for, as there is no response.
 
