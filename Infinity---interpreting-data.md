@@ -10,10 +10,10 @@ After probing the registers in devices, there is a structure:
 
 We have discovered that the high byte of the register relates to a table, and the low byte refers to a row in that table.  This is how to interpret the data from the 0x02 table above, starting after 0x0201:
 
-0021 - unknown
-The next 8 bytes are the name of the table = 53595354494d4520 is SYSTIME with a trailing space (ascii)
-00 19 relates to the size of the table (25 bytes) 
-03 is the total number of rows in the table
-13 is the bytes of this row (in hex) and 01 is unknown
-03 is the bytes in the second row, and 03 is unknown
-03 is the bytes in the third row, and 03 is unknown.
+* 0021 - unknown
+* The next 8 bytes are the name of the table = 53595354494d4520 is SYSTIME with a trailing space (ascii)
+* 00 19 relates to the size of the table (25 bytes) 
+* 03 is the total number of rows in the table
+* 13 is the bytes of this row (in hex) and 01 is unknown
+* 03 is the bytes in the second row, and 03 is unknown
+* 03 is the bytes in the third row, and 03 is unknown.
