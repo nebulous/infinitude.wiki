@@ -1,7 +1,7 @@
 This is the main page for the protocol:
 
 [[Infinity Protocol Hardware]]
-Serial Protocol
-Interpreting Data
-Known Devices
-Operating Observations
+[[Infinity Serial Protocol]]
+[[Infinity - Interpreting Data]]
+[[Infinity - Known Devices]]
+[[Infinity - Operating Observations]]
