@@ -39,35 +39,8 @@ Cheap ch341 based RS485 adapters like this one are known to work:
 
 <a href="http://www.amazon.com/gp/product/B009SIDMNM/ref=as_li_ss_il?ie=UTF8&camp=1789&creative=390957&creativeASIN=B009SIDMNM&linkCode=as2&tag=sbhq-20"><img border="0" src="http://ws-na.amazon-adsystem.com/widgets/q?_encoding=UTF8&ASIN=B009SIDMNM&Format=_SL110_&ID=AsinImage&MarketPlace=US&ServiceVersion=20070822&WS=1&tag=sbhq-20" ></a><img src="http://ir-na.amazon-adsystem.com/e/ir?t=sbhq-20&l=as2&o=1&a=B009SIDMNM" width="1" height="1" border="0" alt="" style="border:none !important; margin:0px !important;" />
 
+Be aware of RS485 adapters may use RS232 lines to drive the transceiver mode.  If this is true, disconnecting the software on the PC may drive the RS485 chip to transmit mode and stop all communication on the bus.  If this happens an error will show on the thermostat, but will go away if you remove the RS485 adapter from the bus.
+
 Serial data is 38400 8N1 and is mostly the thermostat sending requests for data and the air handler/outdoor units replying with it.
 
 [Sample Logs and simple parser](https://github.com/nebulous/infinitude/tree/master/sniff) - Please submit your own so we can compile a list of devices and registers.
-
-The frame format is:
-
-<table>
-  <tr>
-    <th colspan="7">Frame</th>
-  </tr>
-  <tr>
-    <th colspan="5">Header</th>
-    <th rowspan="2">Data</th>
-    <th rowspan="2">Checksum</th>
-  </tr>
-  <tr>
-    <th>2 bytes</th>
-    <th>2 bytes</th>
-    <th>1 byte</th>
-    <th>2 bytes</th>
-    <th>1 byte</th>
-  </tr>
-  <tr>
-    <td>Dest Address</td>
-    <td>Source Address</td>
-    <td>Length</td>
-    <td>Reserved</td>
-    <td>Function</td>
-    <th>0-255 bytes</th>
-    <th>2 bytes</th>
-  </tr>
-</table>
