@@ -31,9 +31,11 @@ It is possible that the source and destination addresses are only 1 byte, as it 
 
     Dest: Destination Device of the packet
     Src:  Source Device of the packet (where the response will be sent)
-    Func: Function of the packet – read/write/etc (more detail to follow)
     Length: Length in bytes of the data to follow
+    Func: Function of the packet – read/write/etc (more detail to follow)
     Checksum: CRC16 checksum on entire frame
+
+See [[Infinity - Known Devices]] for a list of devices.
 
 Typical Function Codes:
 
