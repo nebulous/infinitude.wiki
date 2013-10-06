@@ -17,3 +17,5 @@ We have discovered that the high byte of the register relates to a table, and th
 * 13 is the bytes of this row (in hex) and 01 is unknown
 * 03 is the bytes in the second row, and 03 is unknown
 * 03 is the bytes in the third row, and 03 is unknown.
+
+The first row of the table usually describes the structure of the table, with the exception of a few tables.  The byte following the row length (the last three lines in the list above) may relate to 01=table structure, 02=ascii data, 03=binary data.
