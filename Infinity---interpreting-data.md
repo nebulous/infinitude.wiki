@@ -23,6 +23,8 @@ The first row of the table usually describes the structure of the table, with th
 This is a list of possible tables.  Please add confirmed models to the right if it matches for your unit.
 <table>
 <tr><th>Device</th><th>Table</th><th>Name</th><th>Confirmed Models</th></tr>
+ <tr><td>0E</td><td>0x3E</td><td>??</td><td>&nbsp;</td></tr>
+ <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
  <tr><td>20</td><td>0x01</td><td>DEVCONFG</td><td>&nbsp;</td></tr>
  <tr><td>20</td><td>0x02</td><td>SYSTIME </td><td>&nbsp;</td></tr>
  <tr><td>20</td><td>0x03</td><td>RLCSMAIN</td><td>&nbsp;</td></tr>
@@ -45,8 +47,20 @@ This is a list of possible tables.  Please add confirmed models to the right if 
  <tr><td>50</td><td>0x05</td><td>TWOCACTY</td><td>&nbsp;</td></tr>
  <tr><td>50</td><td>0x3E</td><td>unknown - does not follow structure</td><td>&nbsp;</td></tr>
  <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+ <tr><td>51</td><td>0x01</td><td>??</td><td>&nbsp;</td></tr>
+ <tr><td>51</td><td>0x03</td><td>??</td><td>&nbsp;</td></tr>
+ <tr><td>51</td><td>0x06</td><td>??</td><td>&nbsp;</td>
+ </tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
  <tr><td>40</td><td>0x01</td><td>DEVCONFG</td><td>&nbsp;</td></tr>
  <tr><td>40</td><td>0x02</td><td>SYSTIME </td><td>&nbsp;</td></tr>
  <tr><td>40</td><td>0x03</td><td>RLCSMAIN</td><td>&nbsp;</td></tr>
  <tr><td>40</td><td>0x04</td><td>VARSPEED</td><td></td></tr>
+ </tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+ <tr><td>60</td><td>0x03</td><td>??</td><td>&nbsp;</td></tr>
+ <tr><td>60</td><td>0x34</td><td>??</td><td>&nbsp;</td></tr>
+ </tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+ <tr><td>61</td><td>0x03</td><td>??</td><td>&nbsp;</td></tr>
+ <tr><td>61</td><td>0x34</td><td>??</td><td>&nbsp;</td></tr>
+ </tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+ <tr><td>80</td><td>0x34</td><td>??</td><td>&nbsp;</td></tr>
 </table>
