@@ -2,8 +2,8 @@ This is a list of devices that are active on the bus, or were requested during i
 
 </style><table >
 <tr><th>Type</th><th>Address</th><th>Description(s)</th><th>Verified Models</th></tr>
- <tr><td>?</td><td>0E</td><td>&nbsp;</td><td>&nbsp;</td></tr>
- <tr><td>?</td><td>1F</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+ <tr><td>Device Interfaces?</td><td>0E</td><td>NIM?</td><td>&nbsp;</td></tr>
+ <tr><td>System Interfaces?</td><td>1F</td><td>SAM?</td><td>&nbsp;</td></tr>
  <tr><td>User Interfaces</td><td>20</td><td>Thermostat</td><td>STSTXBBUID01-B, Touch</td></tr>
  <tr><td>User Interfaces?</td><td>21</td><td>&nbsp;</td><td>&nbsp;</td></tr>
  <tr><td>User Interfaces?</td><td>22</td><td>&nbsp;</td><td>&nbsp;</td></tr>
@@ -20,7 +20,7 @@ This is a list of devices that are active on the bus, or were requested during i
  <tr><td>Outdoor Units</td><td>51</td><td>&nbsp;</td><td>&nbsp;</td></tr>
  <tr><td>Other Devices</td><td>60</td><td>Air Purifier?</td><td>&nbsp;</td></tr>
  <tr><td>Other Devices</td><td>61</td><td>Air Purifier?</td><td>&nbsp;</td></tr>
- <tr><td>Other Devices</td><td>80</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+ <tr><td>Other Devices</td><td>80</td><td>Damper Control?</td><td>&nbsp;</td></tr>
  <tr><td>Other Devices</td><td>92</td><td>&nbsp;</td><td>&nbsp;</td></tr>
  <tr><td>Special</td><td>F1F1</td><td>&nbsp;</td><td></td></tr>
 </table>
