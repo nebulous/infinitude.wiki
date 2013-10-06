@@ -22,7 +22,7 @@ This is a list of devices that are active on the bus, or were requested during i
  <tr><td>Other Devices</td><td>61</td><td>Air Purifier?</td><td>&nbsp;</td></tr>
  <tr><td>Other Devices</td><td>80</td><td>Damper Control?</td><td>&nbsp;</td></tr>
  <tr><td>Other Devices</td><td>92</td><td>&nbsp;</td><td>&nbsp;</td></tr>
- <tr><td>Special</td><td>F1F1</td><td>&nbsp;</td><td></td></tr>
+ <tr><td>Special</td><td>F1F1</td><td>Broadcast</td><td></td></tr>
 </table>
 
 
