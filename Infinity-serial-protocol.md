@@ -27,7 +27,7 @@ Frames are variable length, as defined in the packet header.  Frames are termina
   </tr>
 </table>
 
-It is possible that the source and destination addresses are only 1 byte, as it appears the second byte is always 0x01.  Also, the bytes markes as “?” are unknown as to their function.  They always are 0x00.
+It is possible that the source and destination addresses are only 1 byte, as it appears the second byte is always 0x01.  Also, the reserved bytes are unknown as to their function.  They always are 0x00.
 
 Dest: Destination Device of the packet
 Src:  Source Device of the packet (where the response will be sent)
