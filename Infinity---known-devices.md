@@ -35,3 +35,4 @@ Potential Equipment to Identify:
 * Touch Control with Wi-Fi
 * Touch Control
 * Infinity Remote Access Module
+* Service Tool
