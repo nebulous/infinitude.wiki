@@ -18,7 +18,7 @@ We have discovered that the high byte of the register relates to a table, and th
 * 03 is the bytes in the second row, and 03 is unknown
 * 03 is the bytes in the third row, and 03 is unknown.
 
-The first row of the table usually describes the structure of the table, with the exception of a few tables.  The byte following the row length (the last three lines in the list above) may be bit flags for record permissions (b0=read, b1=write).
+The first row of the table usually describes the structure of the table, with the exception of a few tables.  The byte following the row length (the last three lines in the list above) may be bit flags for register permissions (b0=read, b1=write).
 
 This is a list of possible tables.  Please add confirmed models to the right if it matches for your unit.
 <table>
