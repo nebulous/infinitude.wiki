@@ -3,25 +3,25 @@ This is a list of devices that are active on the bus, or were requested during i
 </style><table >
 <tr><th>Type</th><th>Address</th><th>Description(s)</th><th>Verified Models</th></tr>
  <tr><td>Device Interfaces?</td><td>0E</td><td>NIM?</td><td>&nbsp;</td></tr>
- <tr><td>System Interfaces?</td><td>1F</td><td>SAM/RAM?</td><td>&nbsp;</td></tr>
+ <tr><td>System Initializer?</td><td>1F</td><td>&nbsp;</td><td>&nbsp;</td></tr>
  <tr><td>User Interfaces</td><td>20</td><td>Master Thermostat</td><td>STSTXBBUID01-B, Touch</td></tr>
- <tr><td>User Interfaces?</td><td>21</td><td>Zone 1 UI/SS?</td><td>&nbsp;</td></tr>
- <tr><td>User Interfaces?</td><td>22</td><td>Zone 2 UI/SS?</td><td>&nbsp;</td></tr>
- <tr><td>User Interfaces?</td><td>23</td><td>Zone 3 UI/SS?</td><td>&nbsp;</td></tr>
- <tr><td>User Interfaces?</td><td>24</td><td>Zone 4 UI/SS?</td><td>&nbsp;</td></tr>
- <tr><td>User Interfaces?</td><td>25</td><td>Zone 5 UI/SS?</td><td>&nbsp;</td></tr>
- <tr><td>User Interfaces?</td><td>26</td><td>Zone 6 UI/SS?</td><td>&nbsp;</td></tr>
- <tr><td>User Interfaces?</td><td>27</td><td>Zone 7 UI/SS?</td><td>&nbsp;</td></tr>
- <tr><td>User Interfaces?</td><td>28</td><td>Zone 8 UI/SS?</td><td>&nbsp;</td></tr>
+ <tr><td>User Interfaces</td><td>21</td><td>Zone 1 UI/SS</td><td>&nbsp;</td></tr>
+ <tr><td>User Interfaces</td><td>22</td><td>Zone 2 UI/SS</td><td>&nbsp;</td></tr>
+ <tr><td>User Interfaces</td><td>23</td><td>Zone 3 UI/SS</td><td>&nbsp;</td></tr>
+ <tr><td>User Interfaces</td><td>24</td><td>Zone 4 UI/SS</td><td>&nbsp;</td></tr>
+ <tr><td>User Interfaces</td><td>25</td><td>Zone 5 UI/SS</td><td>&nbsp;</td></tr>
+ <tr><td>User Interfaces</td><td>26</td><td>Zone 6 UI/SS</td><td>&nbsp;</td></tr>
+ <tr><td>User Interfaces</td><td>27</td><td>Zone 7 UI/SS</td><td>&nbsp;</td></tr>
+ <tr><td>User Interfaces</td><td>28</td><td>Zone 8 UI/SS</td><td>&nbsp;</td></tr>
  <tr><td>Indoor Units</td><td>40</td><td>Furnace</td><td>Bryant 355CAV 3 Stage Heat, Var Fan</td></tr>
  <tr><td>Indoor Units</td><td>41</td><td>&nbsp;</td><td>&nbsp;</td></tr>
  <tr><td>Indoor Units</td><td>42</td><td>Fan Coil</td><td>FE4A Series</td></tr>
  <tr><td>Outdoor Units</td><td>50</td><td>Heat Pump</td><td>Bryant 264AN 1 Stage HP</td></tr>
- <tr><td>Outdoor Units</td><td>51</td><td>A/C?</td><td>&nbsp;</td></tr>
- <tr><td>Other Devices</td><td>60</td><td>Damper Control?</td><td>&nbsp;</td></tr>
- <tr><td>Other Devices</td><td>61</td><td>Damper Control?</td><td>&nbsp;</td></tr>
+ <tr><td>Outdoor Units</td><td>51</td><td>Heat Pump Greenspeed</td><td>25VNA</td></tr>
+ <tr><td>Zone Devices</td><td>60</td><td>Damper Control</td><td>&nbsp;</td></tr>
+ <tr><td>Zone Devices</td><td>61</td><td>Damper Control</td><td>&nbsp;</td></tr>
  <tr><td>Other Devices</td><td>80</td><td></td><td>&nbsp;</td></tr>
- <tr><td>Other Devices</td><td>92</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+ <tr><td>System Interfaces?</td><td>92</td><td>SAM/RAM?</td><td>&nbsp;</td></tr>
 <tr><td>Training Tool</td><td>A0</td><td>&nbsp;</td><td>&nbsp;</td></tr>
  <tr><td>Special</td><td>F1F1</td><td>Broadcast</td><td></td></tr>
 </table>
