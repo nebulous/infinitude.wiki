@@ -4,7 +4,8 @@ This is a list of devices that are active on the bus, or were requested during i
 <tr><th>Type</th><th>Address</th><th>Description(s)</th><th>Verified Models</th></tr>
  <tr><td>Device Interfaces?</td><td>0E</td><td>NIM?</td><td>&nbsp;</td></tr>
  <tr><td>System Initializer?</td><td>1F</td><td>&nbsp;</td><td>&nbsp;</td></tr>
- <tr><td>User Interfaces</td><td>20</td><td>Master Thermostat</td><td>STSTXBBUID01-B, Touch</td></tr>
+ <tr><td>User Interfaces</td><td>20</td><td>Master Thermostat</td><td>STSTXBBUID01-B</td></tr>
+ <tr><td>User Interfaces</td><td>20</td><td>Master Thermostat / Wifi Internet gateway</td><td>SYSTXCCITW01</td></tr>
  <tr><td>User Interfaces</td><td>21</td><td>Zone 1 UI/SS</td><td>&nbsp;</td></tr>
  <tr><td>User Interfaces</td><td>22</td><td>Zone 2 UI/SS</td><td>&nbsp;</td></tr>
  <tr><td>User Interfaces</td><td>23</td><td>Zone 3 UI/SS</td><td>&nbsp;</td></tr>
@@ -33,7 +34,6 @@ Potential Equipment to Identify:
 * NIM (SYSTXCCNIM01)
 * Control Zoning User Interface (SYSTXCCUIZ01)
 * Control User Interface (SYSTXCCUID01)
-* Touch Control with Wi-Fi
 * Touch Control
 * Infinity Remote Access Module
 * Service Tool
