@@ -17,7 +17,10 @@ This is a list of devices that are active on the bus, or were requested during i
  <tr><td>Indoor Units</td><td>40</td><td>Furnace</td><td>Bryant 355CAV 3 Stage Heat, Var Fan</td></tr>
  <tr><td>Indoor Units</td><td>41</td><td>&nbsp;</td><td>&nbsp;</td></tr>
  <tr><td>Indoor Units</td><td>42</td><td>Fan Coil</td><td>FE4A Series</td></tr>
- <tr><td>Outdoor Units</td><td>50</td><td>Heat Pump</td><td>Bryant 264AN 1 Stage HP</td></tr>
+ <tr><td>Outdoor Units</td><td>50</td><td>Heat Pump</td><td>
+Bryant 264AN 1 Stage HP
+Carrier 25HNB530A003 2.5 ton HP
+</td></tr>
  <tr><td>Outdoor Units</td><td>51</td><td>Heat Pump Greenspeed</td><td>25VNA</td></tr>
  <tr><td>Zone Devices</td><td>60</td><td>Damper Control</td><td>&nbsp;</td></tr>
  <tr><td>Zone Devices</td><td>61</td><td>Damper Control</td><td>&nbsp;</td></tr>
