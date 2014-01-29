@@ -57,6 +57,12 @@ This is a list of possible tables.  Please add confirmed models to the right if 
  <tr><td>40</td><td>0x02</td><td>SYSTIME </td><td>355CAV</td></tr>
  <tr><td>40</td><td>0x03</td><td>RLCSMAIN</td><td>355CAV</td></tr>
  <tr><td>40</td><td>0x04</td><td>VARSPEED</td><td>355CAV</td></tr>
+
+ <tr><td>42</td><td>0x01</td><td>DEVCONFG</td><td> FE4ANF003 </td></tr>
+ <tr><td>42</td><td>0x02</td><td>SYSTIME</td><td> FE4ANF003 </td></tr>
+ <tr><td>42</td><td>0x03</td><td>RLCSMAIN</td><td> FE4ANF003 </td></tr>
+ <tr><td>42</td><td>0x04</td><td>VFANCOIL</td><td> FE4ANF003 </td></tr>
+
  </tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
  <tr><td>60</td><td>0x03</td><td>??</td><td>&nbsp;</td></tr>
  <tr><td>60</td><td>0x34</td><td>??</td><td>&nbsp;</td></tr>
