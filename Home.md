@@ -2,7 +2,7 @@ Device and protocol information
 
 * [[Infinity Touch]]
 * [[Infinity Protocol Main]]
-* [[REST Protocol]]
+* [[Web (ATOM) protocol]]
 
 Carrier supplied documents:
 
