@@ -14,3 +14,5 @@ All control apps seem to be based on Adobe AIR. Does it run Linux? Can it be roo
 
 <a href="http://i.imgur.com/WNI1pYC.jpg"><img src="http://i.imgur.com/WNI1pYC.jpg" title="Front panel" /></a>
 <a href="http://imgur.com/HoHzQqA"><img src="http://i.imgur.com/HoHzQqA.jpg" title="Main board" alt="" /></a>
+<a href="http://imgur.com/a/bkcHX#6"><img src="http://i.imgur.com/lMTA9oK.jpg" title="board back" /></a>
+<a href="http://imgur.com/a/bkcHX#7"><img src="http://i.imgur.com/PN61NVI.jpg" title="board front" /></a>
