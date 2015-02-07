@@ -25,23 +25,31 @@ This is a list of possible tables.  Please add confirmed models to the right if 
 <tr><th>Device</th><th>Table</th><th>Name</th><th>Confirmed Models</th></tr>
  <tr><td>0E</td><td>0x3E</td><td>??</td><td>&nbsp;</td></tr>
  <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
- <tr><td>20</td><td>0x01</td><td>DEVCONFG</td><td>SYSTXBBUID01-B / SYSTXCCITW01 </td></tr>
- <tr><td>20</td><td>0x02</td><td>SYSTIME </td><td>SYSTXBBUID01-B / SYSTXCCITW01</td></tr>
- <tr><td>20</td><td>0x03</td><td>RLCSMAIN / INGUI</td><td>SYSTXBBUID01-B / SYSTXCCITW01</td></tr>
- <tr><td>20</td><td>0x04</td><td>DELUXEUI / SSSBCAST</td><td>SYSTXBBUID01-B / SYSTXCCITW01</td></tr>
- <tr><td>20</td><td>0x05</td><td>EVEREST </td><td>SYSTXBBUID01-B</td></tr>
+ <tr><td>20</td><td>0x01</td><td>DEVCONFG</td><td>SYSTXBBUID01-B / SYSTXCCITW01 / SYSTXCCUIZ01-B</td></tr>
+ <tr><td>20</td><td>0x02</td><td>SYSTIME </td><td>SYSTXBBUID01-B / SYSTXCCITW01 / SYSTXCCUIZ01-B</td></tr>
+ <tr><td>20</td><td>0x03</td><td>RLCSMAIN / INGUI</td><td>SYSTXBBUID01-B / SYSTXCCITW01 / SYSTXCCUIZ01-B</td></tr>
+ <tr><td>20</td><td>0x04</td><td>DELUXEUI / SSSBCAST</td><td>SYSTXBBUID01-B / SYSTXCCITW01 / SYSTXCCUIZ01-B</td></tr>
+ <tr><td>20</td><td>0x05</td><td>EVEREST </td><td>SYSTXBBUID01-B / SYSTXCCUIZ01-B</td></tr>
  <tr><td>20</td><td>0x06</td><td>LINESET</td><td>SYSTXCCITW01</td></tr>
  <tr><td>20</td><td>0x2F</td><td>STARTUP</td><td>SYSTXCCITW01</td></tr>
- <tr><td>20</td><td>0x30</td><td>EECONFIG</td><td>SYSTXBBUID01-B</td></tr>
- <tr><td>20</td><td>0x31</td><td>DUI DATA / INGDATA</td><td>SYSTXBBUID01-B / SYSTXCCITW01</td></tr>
- <tr><td>20</td><td>0x32</td><td>LCD CTRL</td><td>SYSTXBBUID01-B</td></tr>
- <tr><td>20</td><td>0x34</td><td>4 ZONE  </td><td>SYSTXBBUID01-B</td></tr>
- <tr><td>20</td><td>0x39</td><td>P MSCH  </td><td>SYSTXBBUID01-B</td></tr>
- <tr><td>20</td><td>0x3B</td><td>AI PARMS / NVMINIT</td><td>SYSTXBBUID01-B / SYSTXCCITW01</td></tr>
- <tr><td>20</td><td>0x3C</td><td>UI PARMS</td><td>SYSTXBBUID01-B;</td></tr>
- <tr><td>20</td><td>0x3D</td><td>DISPDATA</td><td>SYSTXBBUID01-B</td></tr>
- <tr><td>20</td><td>0x3E</td><td>DCLEGACY</td><td>SYSTXBBUID01-B</td></tr>
- <tr><td>20</td><td>0x3F</td><td>WSAM CCN</td><td>SYSTXBBUID01-B</td></tr>
+ <tr><td>20</td><td>0x30</td><td>EECONFIG</td><td>SYSTXBBUID01-B / SYSTXCCUIZ01-B</td></tr>
+ <tr><td>20</td><td>0x31</td><td>DUI DATA / INGDATA</td><td>SYSTXBBUID01-B / SYSTXCCITW01 / SYSTXCCUIZ01-B</td></tr>
+ <tr><td>20</td><td>0x32</td><td>LCD CTRL</td><td>SYSTXBBUID01-B / SYSTXCCUIZ01-B</td></tr>
+ <tr><td>20</td><td>0x34</td><td>4 ZONE  </td><td>SYSTXBBUID01-B / SYSTXCCUIZ01-B</td></tr>
+ <tr><td>20</td><td>0x39</td><td>P MSCH  </td><td>SYSTXBBUID01-B / SYSTXCCUIZ01-B</td></tr>
+ <tr><td>20</td><td>0x3B</td><td>AI PARMS / NVMINIT</td><td>SYSTXBBUID01-B / SYSTXCCITW01 / SYSTXCCUIZ01-B</td></tr>
+ <tr><td>20</td><td>0x3C</td><td>UI PARMS</td><td>SYSTXBBUID01-B / SYSTXCCUIZ01-B</td></tr>
+ <tr><td>20</td><td>0x3D</td><td>DISPDATA</td><td>SYSTXBBUID01-B / SYSTXCCUIZ01-B</td></tr>
+ <tr><td>20</td><td>0x3E</td><td>DCLEGACY</td><td>SYSTXBBUID01-B / SYSTXCCUIZ01-B</td></tr>
+ <tr><td>20</td><td>0x3F</td><td>WSAM CCN</td><td>SYSTXBBUID01-B / SYSTXCCUIZ01-B</td></tr>
+ <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+ <tr><td>22</td><td>0x01</td><td>DEVCONFG</td><td> SYSTXCCSMS01 </td></tr>
+ <tr><td>22</td><td>0x02</td><td>SYSTIME</td><td> SYSTXCCSMS01 </td></tr>
+ <tr><td>22</td><td>0x03</td><td>RLCSMAIN</td><td> SYSTXCCSMS01 </td></tr>
+ <tr><td>22</td><td>0x04</td><td>SMT SNSR M</td><td> SYSTXCCSMS01 </td></tr>
+ <tr><td>22</td><td>0x30</td><td>EECONFIG</td><td> SYSTXCCSMS01 </td></tr>
+ <tr><td>22</td><td>0x32</td><td>SS SVCTL</td><td> SYSTXCCSMS01 </td></tr>
+
  <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
  <tr><td>50</td><td>0x01</td><td>DEVCONFG</td><td>264AN</td></tr>
  <tr><td>50</td><td>0x02</td><td>SYSTIME </td><td>264AN</td></tr>
@@ -53,10 +61,10 @@ This is a list of possible tables.  Please add confirmed models to the right if 
  <tr><td>51</td><td>0x03</td><td>??</td><td>&nbsp;</td></tr>
  <tr><td>51</td><td>0x06</td><td>??</td><td>&nbsp;</td>
  </tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
- <tr><td>40</td><td>0x01</td><td>DEVCONFG</td><td>355CAV</td></tr>
- <tr><td>40</td><td>0x02</td><td>SYSTIME </td><td>355CAV</td></tr>
- <tr><td>40</td><td>0x03</td><td>RLCSMAIN</td><td>355CAV</td></tr>
- <tr><td>40</td><td>0x04</td><td>VARSPEED</td><td>355CAV</td></tr>
+ <tr><td>40</td><td>0x01</td><td>DEVCONFG</td><td>355CAV / 58MVC100</td></tr>
+ <tr><td>40</td><td>0x02</td><td>SYSTIME </td><td>355CAV / 58MVC100</td></tr>
+ <tr><td>40</td><td>0x03</td><td>RLCSMAIN</td><td>355CAV / 58MVC100</td></tr>
+ <tr><td>40</td><td>0x04</td><td>VARSPEED</td><td>355CAV / 58MVC100</td></tr>
 
  <tr><td>42</td><td>0x01</td><td>DEVCONFG</td><td> FE4ANF003 </td></tr>
  <tr><td>42</td><td>0x02</td><td>SYSTIME</td><td> FE4ANF003 </td></tr>
@@ -64,8 +72,11 @@ This is a list of possible tables.  Please add confirmed models to the right if 
  <tr><td>42</td><td>0x04</td><td>VFANCOIL</td><td> FE4ANF003 </td></tr>
 
  </tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
- <tr><td>60</td><td>0x03</td><td>??</td><td>&nbsp;</td></tr>
- <tr><td>60</td><td>0x34</td><td>??</td><td>&nbsp;</td></tr>
+ <tr><td>60</td><td>0x01</td><td>DEVCONFG</td><td> SYSTXCC4ZC01 </td></tr>
+ <tr><td>60</td><td>0x02</td><td>SYSTIME</td><td> SYSTXCC4ZC01 </td></tr>
+ <tr><td>60</td><td>0x03</td><td>RLCSMAIN</td><td> SYSTXCC4ZC01 </td></tr>
+ <tr><td>60</td><td>0x04</td><td>04ZONE STL</td><td> SYSTXCC4ZC01 </td></tr>
+
  </tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
  <tr><td>61</td><td>0x03</td><td>??</td><td>&nbsp;</td></tr>
  <tr><td>61</td><td>0x34</td><td>??</td><td>&nbsp;</td></tr>
