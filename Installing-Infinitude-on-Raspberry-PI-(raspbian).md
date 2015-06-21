@@ -30,11 +30,12 @@ logon or use SSH  to get console and run these commands, yes they will take long
 12. cpan 
 
 this will take you into the cpan console for the next four commands
-(hmm or not, not sure this is right, but it is what i documented!)
+If cpan asks you questions about setup, just accept the defaults and then perform the commands
 
 13. r
 14. install  CPAN
 15. reload cpan
+16. exit
 
 ##Install Infinitude
 copy the infinitude directory over to your pi to location of choice
