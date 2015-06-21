@@ -55,5 +55,6 @@ at the command line run:
 this will run infinitude on port 3000 so make sure you set the proxy setting on the thermostat to point to the ip address of your Pi and that  you set port to 3000
 
 --to do--
+
 step by step on how to edit files, use SSH, etc for true newbies
 add instructions on how to start at boot using rc.local
