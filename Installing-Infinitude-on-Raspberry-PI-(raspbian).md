@@ -1,0 +1,53 @@
+# Here is quick guide to installing Infinitude on a Pi. 
+
+It will cover what is needed to get a Pi image installed with the needed Perl modules and is designed for the relative beginner.  If you have questions please ask me on the forum and will attempt to clarify and edit as needed.  Note I am a relative linux newbie so i make no warranties and no pretense that this is the best or only way to do this! - scyto
+
+## Install Pi image
+
+1. copy fresh raspian image on to SD card, insert in pi and boot
+2. connect with SSH (or logon locally) and run raspi-config to expand file system
+3. perform apt-get update and then apt-get upgrade
+4. reboot
+5. sudo apt-get install expat  - need to do or Wundeground install fails
+6. sudo apt-get install libexpat1-dev   - need to do or Wundeground install fails
+
+perl and cpan is installed by default on raspbian imaages.
+
+## Prepare Perl
+logon or use SSH  to get console and run these commands, yes they will take long time to complete and in general will install any dependencies needed - if you see errors they can generally be ignored because of this
+1. cpan Mojolicious
+2. cpan DateTime
+3. cpan IO::Termios
+4. ​cpan WWW:Wunderground::API 
+5. cpan Cache:FileCache - do I also need to install IPC::ShareLite?
+6. cpan Data:ParseBinary
+7. cpan Digest:C
+8. cpan Cache:FileCache
+9. cpan Data:ParseBinary
+10. cpan Digest:C
+11. cpan Cache
+12. cpan  - (this go into the cpan console)
+13. r
+14 install  CPAN
+15 reload cpan
+
+##Install Infinitude
+copy the infinitude directory over to your pi to location of choice
+ensure the infinitude file has execute permissions:
+
+1. chmod 755 infinitude 
+
+Edit the infinitude file:
+1. add 'use lib "usr/share/perl/5.14.2" in the use lib section of the file
+2. set you wunderground key and serial_tty if you are using it
+
+Run infinitude to test
+at the command line run:
+
+1. ./infinitude -daemon
+
+this will run infinitude on port 3000 so make sure you set the proxy setting on the thermostat to point to the ip address of your Pi and that  you set port to 3000
+
+--to do--
+step by step on how to edit files, use SSH, etc for true newbies
+add instructions on how to start at boot using rc.local
