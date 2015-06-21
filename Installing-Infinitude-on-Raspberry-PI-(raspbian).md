@@ -15,6 +15,7 @@ perl and cpan is installed by default on raspbian imaages.
 
 ## Prepare Perl
 logon or use SSH  to get console and run these commands, yes they will take long time to complete and in general will install any dependencies needed - if you see errors they can generally be ignored because of this
+
 1. cpan Mojolicious
 2. cpan DateTime
 3. cpan IO::Termios
