@@ -20,14 +20,17 @@ logon or use SSH  to get console and run these commands, yes they will take long
 2. cpan DateTime
 3. cpan IO::Termios
 4. ​cpan WWW:Wunderground::API 
-5. cpan Cache:FileCache - do I also need to install IPC::ShareLite?
+5. cpan Cache:FileCache
 6. cpan Data:ParseBinary
 7. cpan Digest:C
 8. cpan Cache:FileCache
 9. cpan Data:ParseBinary
 10. cpan Digest:C
 11. cpan Cache
-12. cpan  - (this go into the cpan console)
+12. cpan 
+
+this will take you into the cpan console for the next four commands
+
 13. r
 14 install  CPAN
 15 reload cpan
