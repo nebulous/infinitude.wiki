@@ -1,6 +1,6 @@
 # Here is quick guide to installing Infinitude on a Pi. 
 
-It will cover what is needed to get a Pi image installed with the needed Perl modules and is designed for the relative beginner.  If you have questions please ask me on the forum and will attempt to clarify and edit as needed.  Note I am a relative linux newbie so i make no warranties and no pretense that this is the best or only way to do this! - scyto
+It will cover what is needed to get a Pi image installed with the needed Perl modules and is designed for the relative beginner.  If you have questions please [ask me on the Cocoontech forum](http://cocoontech.com/forums/user/31818-scyto/) and will attempt to clarify and edit as needed.  Note I am a relative linux newbie so i make no warranties and no pretense that this is the best or only way to do this! - scyto
 
 ## Install Pi image
 
