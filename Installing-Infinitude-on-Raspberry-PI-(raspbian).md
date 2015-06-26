@@ -71,6 +71,27 @@ to edit the file you use the cursor keys to navigate, type the following text, n
     # by setting the WUNDERGROUND_KEY environment variable
     WUNDERGROUND_KEY=yourapikeyhere ./infinitude daemon -l http://:81
 
---to do--
+to save press ctrl+x and they press Y to confirm the save and finally enter to accept the filename and save
 
-step by step on how to edit files, use SSH, etc for true newbies
+next we need to set the file as executable, run the following command
+
+1. chmod +x <path>/start_infinitude.sh
+
+now we need to edit your rc.local to run this at startup
+
+1. sudo nano /etc/rc.local
+
+edit like you did before and add this text anywhere in the file before 'exit 0' be careful not to break any other commands
+
+    #run infinitude to get data from carrier thermostat
+    /home/pi/link/infinitude/start_infinitude.sh > /dev/null 2>&1 &
+
+the > /dev/null 2>&1 & is used to redirect output and prevent it from appearing on the system console if you are using a keyboard and mouse
+
+again use ctrl+x to save, press Y and then enter
+
+next time you reboot your Pi should run infinitude automatically
+
+### --to do--
+
+step by step on how to edit the infinitude file, use SSH, etc for true newbies
