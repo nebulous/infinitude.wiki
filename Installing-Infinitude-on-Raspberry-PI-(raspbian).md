@@ -63,13 +63,13 @@ Run this command to start your editor <path> can be what ever you want, i sugges
 
 to edit the file you use the cursor keys to navigate, type the following text, note <path> is the same path you used above, don't forget the leading / - here i decided to use the port of 81 instead of the default of 3000
 
-   #!/bin/sh
-   
-   cd <path>/infinitude
-   
-   # you can set your wunderground key without editing config
-   # by setting the WUNDERGROUND_KEY environment variable
-   WUNDERGROUND_KEY=yourapikeyhere ./infinitude daemon -l http://:81
+    #!/bin/sh
+    
+    cd <path>/infinitude
+    
+    # you can set your wunderground key without editing config
+    # by setting the WUNDERGROUND_KEY environment variable
+    WUNDERGROUND_KEY=yourapikeyhere ./infinitude daemon -l http://:81
 
 --to do--
 
