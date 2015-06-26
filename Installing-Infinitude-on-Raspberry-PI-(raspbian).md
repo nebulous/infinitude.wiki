@@ -41,7 +41,7 @@ If cpan asks you questions about setup, just accept the defaults and then perfor
 copy the infinitude directory over to your pi to location of choice
 ensure the infinitude file has execute permissions:
 
-1. chmod 755 infinitude 
+    chmod 755 infinitude 
 
 Edit the infinitude file:
 1. add 'use lib "usr/share/perl/5.14.2" in the use lib section of the file
@@ -50,7 +50,7 @@ Edit the infinitude file:
 Run infinitude to test
 at the command line run:
 
-1. ./infinitude -daemon
+    ./infinitude -daemon
 
 this will run infinitude on port 3000 so make sure you set the proxy setting on the thermostat to point to the ip address of your Pi and that  you set port to 3000
 
@@ -59,7 +59,7 @@ this will run infinitude on port 3000 so make sure you set the proxy setting on 
 First you need to create a shell script
 Run this command to start your editor <path> can be what ever you want, i suggest you put it wherever you put the infinitude file, for example /home/pi/infinitude
 
-1. sudo nano <path>/start_infinitude.sh
+    sudo nano <path>/start_infinitude.sh
 
 to edit the file you use the cursor keys to navigate, type the following text, note <path> is the same path you used above, don't forget the leading / - here i decided to use the port of 81 instead of the default of 3000
 
@@ -75,11 +75,11 @@ to save press ctrl+x and they press Y to confirm the save and finally enter to a
 
 next we need to set the file as executable, run the following command
 
-1. chmod +x <path>/start_infinitude.sh
+    chmod +x <path>/start_infinitude.sh
 
 now we need to edit your rc.local to run this at startup
 
-1. sudo nano /etc/rc.local
+    sudo nano /etc/rc.local
 
 edit like you did before and add this text anywhere in the file before 'exit 0' be careful not to break any other commands
 
