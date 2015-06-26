@@ -38,10 +38,14 @@ If cpan asks you questions about setup, just accept the defaults and then perfor
     exit
 
 ##Install Infinitude
-copy the infinitude directory over to your pi to location of choice
+
+for ease i recommend you install infinitude into your home directory, by default on pi this will be /home/pi if you logged on as the default pi user.  To install infinitude run this command at the pi@raspberrypi ~ $ prompt.
+
+    git clone https://github.com/nebulous/infinitude.git
+
 ensure the infinitude file has execute permissions:
 
-    cd <path to infinitude>
+    cd /home/pi/infinitude (or just cd /infinitude)
     chmod 755 infinitude 
 
 Edit the infinitude file:
