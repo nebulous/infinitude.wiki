@@ -54,7 +54,23 @@ at the command line run:
 
 this will run infinitude on port 3000 so make sure you set the proxy setting on the thermostat to point to the ip address of your Pi and that  you set port to 3000
 
+##Starting infinitude at Pi boot time
+
+First you need to create a shell script
+Run this command to start your editor <path> can be what ever you want, i suggest you put it wherever you put the infinitude file, for example /home/pi/infinitude
+
+1. sudo nano <path>/start_infinitude.sh
+
+to edit the file you use the cursor keys to navigate, type the following text, note <path> is the same path you used above, don't forget the leading / - here i decided to use the port of 81 instead of the default of 3000
+
+   #!/bin/sh
+   
+   cd <path>/infinitude
+   
+   # you can set your wunderground key without editing config
+   # by setting the WUNDERGROUND_KEY environment variable
+   WUNDERGROUND_KEY=yourapikeyhere ./infinitude daemon -l http://:81
+
 --to do--
 
 step by step on how to edit files, use SSH, etc for true newbies
-add instructions on how to start at boot using rc.local
