@@ -16,26 +16,26 @@ perl and cpan is installed by default on raspbian imaages.
 ## Prepare Perl
 logon or use SSH  to get console and run these commands, yes they will take long time to complete and in general will install any dependencies needed - if you see errors they can generally be ignored because of this
 
-1. cpan Mojolicious
-2. cpan DateTime
-3. cpan IO::Termios
-4. ​cpan WWW:Wunderground::API 
-5. cpan Cache:FileCache
-6. cpan Data:ParseBinary
-7. cpan Digest:C
-8. cpan Cache:FileCache
-9. cpan Data:ParseBinary
-10. cpan Digest:C
-11. cpan Cache
-12. cpan 
+    cpan Mojolicious
+    cpan DateTime
+    cpan IO::Termios
+    cpan WWW:Wunderground::API 
+    cpan Cache:FileCache
+    cpan Data:ParseBinary
+    cpan Digest:C
+    cpan Cache:FileCache
+    cpan Data:ParseBinary
+    cpan Digest:C
+    cpan Cache
+    cpan 
 
 this will take you into the cpan console for the next four commands
 If cpan asks you questions about setup, just accept the defaults and then perform the commands
 
-13. r
-14. install  CPAN
-15. reload cpan
-16. exit
+    r
+    install  CPAN
+    reload cpan
+    exit
 
 ##Install Infinitude
 copy the infinitude directory over to your pi to location of choice
