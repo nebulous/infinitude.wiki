@@ -41,11 +41,21 @@ If cpan asks you questions about setup, just accept the defaults and then perfor
 copy the infinitude directory over to your pi to location of choice
 ensure the infinitude file has execute permissions:
 
+    cd <path to infinitude>
     chmod 755 infinitude 
 
 Edit the infinitude file:
-1. add 'use lib "usr/share/perl/5.14.2" in the use lib section of the file
-2. set you wunderground key and serial_tty if you are using it
+
+    sudo nano <path to infinitude>/infinitude
+
+use the cursor keys to navigate, in the use lib section at the top of the file add the following
+    
+    use lib "usr/share/perl/5.14.2"
+
+set you wunderground key and serial_tty if you are using it
+
+to save press ctrl+x then press Y to save and press enter to accept the filename
+
 
 Run infinitude to test
 at the command line run:
