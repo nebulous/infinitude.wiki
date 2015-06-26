@@ -50,7 +50,7 @@ ensure the infinitude file has execute permissions:
 
 Edit the infinitude file:
 
-    sudo nano <path to infinitude>/infinitude
+    sudo nano /home/pi/infinitude/infinitude
 
 use the cursor keys to navigate, in the use lib section at the top of the file add the following
     
@@ -62,7 +62,7 @@ to save press ctrl+x then press Y to save and press enter to accept the filename
 
 
 Run infinitude to test
-at the command line run:
+at the command line run (ensure you are in the infinitude directory):
 
     ./infinitude -daemon
 
@@ -73,13 +73,13 @@ this will run infinitude on port 3000 so make sure you set the proxy setting on 
 First you need to create a shell script
 Run this command to start your editor <path> can be what ever you want, i suggest you put it wherever you put the infinitude file, for example /home/pi/infinitude
 
-    sudo nano <path>/start_infinitude.sh
+    sudo nano /home/pi/infinitude/start_infinitude.sh
 
 to edit the file you use the cursor keys to navigate, type the following text, note <path> is the same path you used above, don't forget the leading / - here i decided to use the port of 81 instead of the default of 3000
 
     #!/bin/sh
     
-    cd <path>/infinitude
+    cd /home/pi/infinitude
     
     # you can set your wunderground key without editing config
     # by setting the WUNDERGROUND_KEY environment variable
@@ -89,7 +89,7 @@ to save press ctrl+x and they press Y to confirm the save and finally enter to a
 
 next we need to set the file as executable, run the following command
 
-    chmod +x <path>/start_infinitude.sh
+    chmod +x /home/pi/infinitude/start_infinitude.sh
 
 now we need to edit your rc.local to run this at startup
 
@@ -108,4 +108,4 @@ next time you reboot your Pi should run infinitude automatically
 
 ### --to do--
 
-step by step on how to edit the infinitude file, use SSH, etc for true newbies
+step by step on how to use SSH, etc for true newbies
