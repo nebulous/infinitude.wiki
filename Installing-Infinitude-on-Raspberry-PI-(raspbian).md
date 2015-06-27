@@ -51,7 +51,7 @@ for ease i recommend you install infinitude into your home directory, by default
 ensure the infinitude file has execute permissions:
 
     cd /home/pi/infinitude (or just cd /infinitude)
-    chmod 755 infinitude 
+    chmod +x infinitude 
 
 Edit the infinitude file:
 
