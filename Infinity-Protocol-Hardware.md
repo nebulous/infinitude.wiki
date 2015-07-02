@@ -58,4 +58,4 @@ Be aware of RS485 adapters may use RS232 lines to drive the transceiver mode.  I
 
 Serial data is 38400 8N1 and is mostly the thermostat sending requests for data and the air handler/outdoor units replying with it.
 
-[Sample Logs and simple parser](https://github.com/nebulous/infinitude/tree/master/sniff) - Please **submit your own logs** so we can compile a list of devices and registers.
+Please **submit your own logs** and contribute to the list of devices and registers in this wiki.
