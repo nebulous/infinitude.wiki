@@ -25,9 +25,6 @@ logon or use SSH  to get console and run these commands, yes they will take long
     cpan Cache:FileCache
     cpan Data:ParseBinary
     cpan Digest:C
-    cpan Cache:FileCache
-    cpan Data:ParseBinary
-    cpan Digest:C
     cpan Cache
     cpan Config:Simple (this is only needed if using the cfg template file in the scyto branch, ignore for now)
     cpan 
@@ -59,7 +56,9 @@ Edit the infinitude file:
 
 use the cursor keys to navigate, in the use lib section at the top of the file add the following
     
-    use lib "usr/share/perl/5.14.2"
+    use lib "usr/share/perl/5.14.2";
+
+Note: if you're using a later version of perl, navigate to the usr/share/perl directory and use the correct version.
 
 set you wunderground key and serial_tty if you are using it
 
@@ -69,7 +68,7 @@ to save press ctrl+x then press Y to save and press enter to accept the filename
 Run infinitude to test
 at the command line run (ensure you are in the infinitude directory):
 
-    ./infinitude -daemon
+    ./infinitude daemon
 
 this will run infinitude on port 3000 so make sure you set the proxy setting on the thermostat to point to the ip address of your Pi and that  you set port to 3000
 
