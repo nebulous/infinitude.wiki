@@ -44,3 +44,4 @@ Potential Equipment to Identify:
 * Touch Control
 * Infinity Remote Access Module
 * Service Tool
+* Comfort Zone Room Sensor (ZONECC0RRS01)- might be device ID96
