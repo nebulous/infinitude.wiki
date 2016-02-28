@@ -83,7 +83,7 @@ to edit the file you use the cursor keys to navigate, type the following text, n
     #!/bin/sh
     cd /home/pi/infinitude
     
-# this starts infinitude on port 81, change your infinitude.json file in the state directory if you wish to add a wunderground key
+this starts infinitude on port 81, change your infinitude.json file in the state directory if you wish to add a wunderground key
     ./infinitude daemon -l http://:81
 
 to save press ctrl+x and they press Y to confirm the save and finally enter to accept the filename and save
