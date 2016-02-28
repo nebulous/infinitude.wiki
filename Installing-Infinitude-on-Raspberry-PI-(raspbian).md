@@ -78,12 +78,12 @@ First you need to create a shell script Run this command to start your editor ca
 
     sudo nano /home/pi/infinitude/start_infinitude.sh
 
-to edit the file you use the cursor keys to navigate, type the following text, note is the same path you used above, don't forget the leading / - here i decided to use the port of 81 instead of the default of 3000
+to edit the file you use the cursor keys to navigate, type the following text - here i decided to use the port of 81 instead of the default of 3000
 
     #!/bin/sh
     cd /home/pi/infinitude
     
-this starts infinitude on port 81, change your infinitude.json file in the state directory if you wish to add a wunderground key
+    this starts infinitude on port 81, change your infinitude.json file in the state directory if you wish to add a wunderground key
     ./infinitude daemon -l http://:81
 
 to save press ctrl+x and they press Y to confirm the save and finally enter to accept the filename and save
