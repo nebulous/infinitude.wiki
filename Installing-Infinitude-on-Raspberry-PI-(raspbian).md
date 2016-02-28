@@ -85,7 +85,7 @@ to edit the file you use the cursor keys to navigate, type the following text an
     #run infinitude to get data from carrier thermostat
     sudo /home/pi/infinitude/infinitude daemon -l http://81 > /dev/null 2>&1 &
 
- (or whatever port you choose - remember to set the proxy port on your thermostat to match)
+ (I used port 81 but whatever port you choose - remember to set the proxy port on your thermostat to match)
 
 the > /dev/null 2>&1 & is used to redirect output and prevent it from appearing on the system console if you are using a keyboard and mouse
 
@@ -94,5 +94,5 @@ use ctrl+x to save, press Y and then enter
 next time you reboot your Pi should run infinitude automatically
 
 ### --to do--
-
+add how to configure infinitude.json to add wunderground key and change tty if needed
 step by step on how to use SSH, etc for true newbies
