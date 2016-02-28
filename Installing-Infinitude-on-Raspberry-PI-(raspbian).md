@@ -74,39 +74,22 @@ this will run infinitude on port 3000 so make sure you set the proxy setting on 
 
 ##Starting infinitude at Pi boot time
 
-First you need to create a shell script
-Run this command to start your editor <path> can be what ever you want, i suggest you put it wherever you put the infinitude file, for example /home/pi/infinitude
+We will use your /etc/rc.local file to run infinitude at startup
 
-    sudo nano /home/pi/infinitude/start_infinitude.sh
-
-to edit the file you use the cursor keys to navigate, type the following text, note <path> is the same path you used above, don't forget the leading / - here i decided to use the port of 81 instead of the default of 3000
-
-    #!/bin/sh
-    
-    cd /home/pi/infinitude
-    
-    # you can set your wunderground key without editing config
-    # by setting the WUNDERGROUND_KEY environment variable
-    WUNDERGROUND_KEY=yourapikeyhere ./infinitude daemon -l http://:81
-
-to save press ctrl+x and they press Y to confirm the save and finally enter to accept the filename and save
-
-next we need to set the file as executable, run the following command
-
-    chmod +x /home/pi/infinitude/start_infinitude.sh
-
-now we need to edit your rc.local to run this at startup
+Run this command to start your editor 
 
     sudo nano /etc/rc.local
 
-edit like you did before and add this text anywhere in the file before 'exit 0' be careful not to break any other commands
+to edit the file you use the cursor keys to navigate, type the following text anywhere in the file before 'exit 0' be careful not to break any other commands.
 
     #run infinitude to get data from carrier thermostat
-    /home/pi/link/infinitude/start_infinitude.sh > /dev/null 2>&1 &
+    sudo /home/pi/infinitude/infinitude daemon -l http://81 > /dev/null 2>&1 &
+
+ (or whatever port you choose - remember to set the proxy port on your thermostat to match)
 
 the > /dev/null 2>&1 & is used to redirect output and prevent it from appearing on the system console if you are using a keyboard and mouse
 
-again use ctrl+x to save, press Y and then enter
+use ctrl+x to save, press Y and then enter
 
 next time you reboot your Pi should run infinitude automatically
 
