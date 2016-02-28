@@ -16,7 +16,7 @@ This is a list of devices that are active on the bus, or were requested during i
  <tr><td>User Interfaces</td><td>26</td><td>Zone 6 UI/SS</td><td>&nbsp;</td></tr>
  <tr><td>User Interfaces</td><td>27</td><td>Zone 7 UI/SS</td><td>&nbsp;</td></tr>
  <tr><td>User Interfaces</td><td>28</td><td>Zone 8 UI/SS</td><td>&nbsp;</td></tr>
- <tr><td>User Interfaces</td><td>34</td><td>Infinity Smart Sensor for Infinity Zoning</td><td>SYSTXCCSMS01-B (white plastic instead of cream plastic, has clock symbol on the left front button)</td></tr>
+ <tr><td>User Interfaces</td><td>34</td><td>Infinity Smart Sensor? </td><td>SYSTXCCSMS01-B (white plastic instead of cream plastic, has clock symbol on the left front button)</td></tr>
  <tr><td>Indoor Units</td><td>40</td><td>Furnace</td><td>Bryant 355CAV 3 Stage Heat, Var Fan</td></tr>
  <tr><td>Indoor Units</td><td>40</td><td>Furnace</td><td>Carrier Infinity Variable Speed Gas Furnace 58MVC100</td></tr>
  <tr><td>Indoor Units</td><td>40</td><td>Furnace</td><td>Carrier Infinity Variable Speed Gas Furnace 58CVA090</td></tr>
