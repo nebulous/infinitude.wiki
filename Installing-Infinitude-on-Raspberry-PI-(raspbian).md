@@ -74,6 +74,24 @@ this will run infinitude on port 3000 so make sure you set the proxy setting on 
 
 ##Starting infinitude at Pi boot time
 
+First you need to create a shell script Run this command to start your editor can be what ever you want, i suggest you put it wherever you put the infinitude file, for example /home/pi/infinitude
+
+sudo nano /home/pi/infinitude/start_infinitude.sh
+to edit the file you use the cursor keys to navigate, type the following text, note is the same path you used above, don't forget the leading / - here i decided to use the port of 81 instead of the default of 3000
+
+#!/bin/sh
+
+cd /home/pi/infinitude
+
+# this starts infinitude, change your infinitude.json file in the state directory if you wish to add a wunderground key
+./infinitude daemon -l http://:81
+
+to save press ctrl+x and they press Y to confirm the save and finally enter to accept the filename and save
+
+next we need to set the file as executable, run the following command
+     chmod +x /home/pi/infinitude/start_infinitude.sh
+
+now we need to edit your rc.local to run this at startup
 We will use your /etc/rc.local file to run infinitude at startup
 
 Run this command to start your editor 
