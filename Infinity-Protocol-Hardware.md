@@ -58,7 +58,7 @@ Be aware of RS485 adapters may use RS232 lines to drive the transceiver mode.  I
 
 Miswiring can also lead to trigger the same fault, by disconnecting the adaptor from the bus, the fault is going to be cleared. 
 
-Also connect the adaptor with the existing wires, do not use any jumper cables, the gauge is not the same and they are not twisted. That could also lead to some errors. 
+Also connect the adaptor with the existing wires, do not use any jumper cables, the gauge is most likely not the same and they are not twisted. That could also lead to some errors. 
 
 Serial data is 38400 8N1 and is mostly the thermostat sending requests for data and the air handler/outdoor units replying with it.
 
