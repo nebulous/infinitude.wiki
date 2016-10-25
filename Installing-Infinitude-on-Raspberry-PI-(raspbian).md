@@ -8,10 +8,8 @@ It will cover what is needed to get a Pi image installed with the needed Perl mo
 2. connect with SSH (or logon locally) and run raspi-config to expand file system
 3. perform apt-get update and then apt-get upgrade
 4. reboot
-5. sudo apt-get install expat  - need to do or Wundeground install fails
-6. sudo apt-get install libexpat1-dev   - need to do or Wundeground install fails
 
-perl and cpan is installed by default on raspbian imaages.
+perl is installed by default on raspbian images.
 
 ## Install dependencies
 ```
@@ -50,7 +48,7 @@ to edit the file you use the cursor keys to navigate, type the following text - 
     cd /home/pi/infinitude
     
     this starts infinitude on port 81, change your infinitude.json file in the state directory if you wish to add a wunderground key
-    ./infinitude daemon -l http://:81
+    ./infinitude daemon -l http://:81 -m production
 
 to save press ctrl+x and they press Y to confirm the save and finally enter to accept the filename and save
 
