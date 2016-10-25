@@ -13,31 +13,11 @@ It will cover what is needed to get a Pi image installed with the needed Perl mo
 
 perl and cpan is installed by default on raspbian imaages.
 
-## Prepare Perl
-logon or use SSH  to get console and run these commands, yes they will take long time to complete and in general will install any dependencies needed - if you see errors they can generally be ignored because of this.  The sudo bash raises your level to root to ensure successful compilation
-
-    sudo bash
-
-    cpan Mojolicious
-    cpan DateTime
-    cpan IO::Termios
-    cpan WWW:Wunderground::API 
-    cpan Cache:FileCache
-    cpan Data:ParseBinary
-    cpan Digest:C
-    cpan Cache
-    cpan Config:Simple (this is only needed if using the cfg template file in the scyto branch, ignore for now)
-    cpan 
-
-this will take you into the cpan console for the next four commands
-If cpan asks you questions about setup, just accept the defaults and then perform the commands
-
-    r
-    install  CPAN
-    reload cpan
-    exit
-
-    exit  (note this exit is to leave the root bash and return you to the pi user context
+## Install dependencies
+```
+sudo apt-get install cpanminus libmojolicious-perl libdatetime-perl libxml-simple-perl libmoo-perl libjson-maybexs-perl libhash-asobject-perl libdata-parsebinary-perl libdigest-crc-perl libcache-perl libtest-longstring-perl libio-pty-perl
+cpanm -S WWW::Wunderground::API IO::Termios
+```
 
 ##Install Infinitude
 
