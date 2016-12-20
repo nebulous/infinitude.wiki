@@ -53,9 +53,10 @@ This is a list of possible tables.  Please add confirmed models to the right if 
  <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
  <tr><td>50</td><td>0x01</td><td>DEVCONFG</td><td>264AN</td></tr>
  <tr><td>50</td><td>0x02</td><td>SYSTIME </td><td>264AN</td></tr>
- <tr><td>50</td><td>0x03</td><td>RLCSMAIN</td><td>264AN</td></tr>
- <tr><td>50</td><td>0x05</td><td>TWOCACTY</td><td>264AN</td></tr>
- <tr><td>50</td><td>0x3E</td><td>unknown - does not follow structure</td><td>264AN</td></tr>
+ <tr><td>50</td><td>0x03</td><td>RLCSMAIN</td><td>264AN / 25HNB624A003</td></tr>
+ <tr><td>50</td><td>0x05</td><td>TWOCACTY</td><td>264AN / 25HNB624A003</td></tr>
+ <tr><td>50</td><td>0x3E</td><td>unknown - does not follow structure
+Coil temps and stage</td><td>264AN / 25HNB624A003</td></tr>
  <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
  <tr><td>51</td><td>0x01</td><td>??</td><td>&nbsp;</td></tr>
  <tr><td>51</td><td>0x03</td><td>??</td><td>&nbsp;</td></tr>
