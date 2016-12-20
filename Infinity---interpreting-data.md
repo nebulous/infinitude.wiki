@@ -68,7 +68,7 @@ Coil temps and stage</td><td>264AN / 25HNB624A003</td></tr>
  <tr><td>40</td><td>0x04</td><td>VARSPEED</td><td>355CAV / 58MVC100</td></tr>
 
  <tr><td>42</td><td>0x01</td><td>DEVCONFG</td><td> FE4ANF002 / FE4ANF003 </td></tr>
- <tr><td>42</td><td>0x02</td><td>SYSTIME</td><td> FE4ANF002 / FE4ANF003 </td></tr>
+ <tr><td>42</td><td>0x02</td><td>SYSTIME</td><td> FE4ANF003 </td></tr>
  <tr><td>42</td><td>0x03</td><td>RLCSMAIN</td><td> FE4ANF002 / FE4ANF003 </td></tr>
  <tr><td>42</td><td>0x04</td><td>VFANCOIL</td><td> FE4ANF002 / FE4ANF003 </td></tr>
 
