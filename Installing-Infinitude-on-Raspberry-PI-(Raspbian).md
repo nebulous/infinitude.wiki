@@ -120,3 +120,39 @@ hvac      1107   919  0 00:02 pts/0    00:00:00 grep --color=auto infinitude
 ```
 
 The next time your Pi boots, infinitude should be running.
+
+## Using the UART
+
+In order to use the UART, you'll need some hardware to convert the UART TTL serial signals to RS-485.
+The [pi485](https://github.com/bvarner/pi485) repository has published some hardware designs to fill this need.
+
+The following instructions will help you get your raspberry pi and infinitude configured for the UART.
+
+1. Disable the serial console over the UART.
+    * Run `raspi-config` as the root user.
+    * Select option 7 (Advanced Options)
+    * Select A8 (Serial).
+    * When asked if you'd like a login shell accessible over serial, respond with 'No'.
+2. Enable the UART at boot.
+    * As root, edit the `/boot/config.txt` file, setting `enable_uart=1`.
+    * Example command: `sudo nano /boot/config.txt`
+3. Install wiringpi to control the pi485 power state with a GPIO.
+    * `sudo apt-get install wiringpi`
+4. Edit `/etc/rc.local` to set the TTY for infinitude, turn on the pi485, and start infinitude.
+    * `sudo nano /etc/rc.local`
+    * My script contains the following...
+    ```
+# Set the tty baud rate for the carrier 38400 HVAC system and other options
+stty < /dev/ttyAMA0 38400 -echo -opost -isig -icanon min 1
+# Enable the pi485 by setting GPIO 18 (wiringpi pin #1) as an output, and 'high'.
+/usr/bin/gpio write 1 1
+/usr/bin/gpio mode 1 out
+# start up infinitude
+printf " Starting infinitude\n"
+cd /home/hvac/infinitude
+nohup /home/hvac/infinitude/infinitude daemon -l http://*:80 > /dev/null 2>&1 < /dev/null &
+    ```
+
+If something goes awry and you need to reset the pi485, you can execute `gpio write 1 0; sleep 3; gpio write 1 1` and it will toggle the power.
+
+
