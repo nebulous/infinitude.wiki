@@ -13,4 +13,4 @@ This page talks about what the data being sent means.
 This page is a list of the devices used on the bus.
 
 [[Infinity - Operating Observations]]
-This page is general observations about how the overall coordination of the operation.
+This page is general observations of particular values
