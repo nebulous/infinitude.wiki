@@ -10,7 +10,7 @@ The back side of the board contains a 16Mbyte FLASH in a TSOP package.
   <img src="http://ws-na.amazon-adsystem.com/widgets/q?_encoding=UTF8&ASIN=B005T8M3U8&Format=_SL160_&ID=AsinImage&MarketPlace=US&ServiceVersion=20070822&WS=1&tag=sbhq-20" >
 </a>
 
-U10 on the back (screen side) of the board appears to be a MAX485 IC (a better photo would be nice) and is surrounded by the expected resistor bridges and capacitors for that circuit block.
+U10 on the back (screen side) of the board appears to be a <a href="https://www.maximintegrated.com/en/products/interface/transceivers/MAX3443E.html">MAX3443</a> surrounded by the expected resistor bridges and capacitors for that circuit block.
 
 
 It appears to handle encryption on board and have a SPI bus interface, so as a last resort sniffing the SPI traffic could work. Fortunately that hasn't proved necessary.
