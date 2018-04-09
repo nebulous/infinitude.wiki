@@ -61,14 +61,14 @@ If you want to bind to 'all' the available network interfaces, use a `*`.
 ```
 
 ### Changing settings (tty, wunderground API key)
-Once you've run infinitude you'll find a file in the `infinitude/state` directory, named `infinitude.json`.
+Once you've run infinitude you'll find a file in the `infinitude` directory named `infinitude.json`.
 If you're not familiar with JSON, don't fret. It's just a text file. You can open it up with a text editor and 
 set the "serial\_tty" and "wunderground\_key" to something other than the defaults.
 
 If you plan to use the Raspberry Pi UART, you'll need to change the `"serial_tty":"/dev/ttyUSB0"` portion to `"serial_tty":"/dev/ttyAMA0"`. See the notes below on using the Pi UART.
 
 ```
-nano ./infinitude/state/infinitude.json
+nano ./infinitude/infinitude.json
 ```
 Then, edit your file, when done, press `ctrl-x`, answer `y` when you're asked if you want to save, and press `enter` to accept the current file name.
 
