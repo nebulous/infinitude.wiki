@@ -31,6 +31,12 @@ The first line makes sure you have the 'git' source code management tool install
 The second line downloads the infinitude code from this github repository.
 The third line makes the infinitude script executable.
 
+### Ensure dependencies are all installed
+```
+cd ~/infinitude
+cpanm -S --installdeps .
+```
+
 ### Initial start / test run
 Starting Infinitude for the first time functions as a smoke-test to make sure we have all the dependencies, and will create the configuration file you'll need to edit to add a Weather Underground API key or to change your serial device.
 
