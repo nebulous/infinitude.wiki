@@ -30,11 +30,11 @@ Carrier 25HNB530A003 2.5 ton HP
 Carrier 25HNB624A003 2 ton HP
 </td></tr>
  <tr><td>Outdoor Units</td><td>51</td><td>Heat Pump Greenspeed</td><td>25VNA</td></tr>
+ <tr><td>Outdoor Units</td><td>52</td><td>Infinity 5-Stage Compressor</td><td>Carrier 24VNA9..</td></tr>
  <tr><td>Zone Devices</td><td>60</td><td>Infinity Zone Damper Control</td><td>SYSTXCC4ZC01</td></tr>
  <tr><td>Zone Devices</td><td>61</td><td>Damper Control</td><td>&nbsp;</td></tr>
  <tr><td>Unknown</td><td>65</td><td>Damper Control or Room Sensor</td><td>&nbsp;</td></tr>
  <tr><td>Other Devices</td><td>80</td><td></td><td>&nbsp;</td></tr>
- <tr><td>Outdoor Units</td><td>82</td><td>Infinity 5-Stage Compressor</td><td>24VNA9..</td></tr>
  <tr><td>System Interfaces?</td><td>92</td><td>SAM/RAM?</td><td>&nbsp;</td></tr>
  <tr><td>Unknown</td><td>96</td><td>Damper Control or Room Sensor</td><td>&nbsp;</td></tr>
  <tr><td>Training Tool</td><td>A0</td><td>&nbsp;</td><td>&nbsp;</td></tr>
