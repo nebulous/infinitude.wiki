@@ -5,7 +5,7 @@ Frames are variable length, as defined in the packet header.  Frames are termina
     <th colspan="7">Frame</th>
   </tr>
   <tr>
-    <th colspan="5">Header</th>
+    <th colspan="7">Header</th>
     <th rowspan="2">Data</th>
     <th rowspan="2">Checksum</th>
   </tr>
