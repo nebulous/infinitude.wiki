@@ -2,20 +2,21 @@ Frames are variable length, as defined in the packet header.  Frames are termina
 
 <table>
   <tr>
-    <th colspan="7">Frame</th>
+    <th colspan="12">Frame</th>
   </tr>
   <tr>
-    <th colspan="7">Header</th>
+    <th colspan="8">Header</th>
     <th rowspan="2">Data</th>
     <th rowspan="2">Checksum</th>
   </tr>
   <tr>
-    <th>1 bytes</th>
-    <th>1 bytes</th>
-    <th>1 bytes</th>
-    <th>1 bytes</th>
     <th>1 byte</th>
-    <th>2 bytes</th>
+    <th>1 byte</th>
+    <th>1 byte</th>
+    <th>1 byte</th>
+    <th>1 byte</th>
+    <th>1 byte</th>
+    <th>1 byte</th>
     <th>1 byte</th>
   </tr>
   <tr>
@@ -24,7 +25,8 @@ Frames are variable length, as defined in the packet header.  Frames are termina
     <td>Source Address</td>
     <td>Source Bus</td>
     <td>Length</td>
-    <td>Reserved</td>
+    <td>PID</td>
+    <td>EXT</td>
     <td>Function</td>
     <th>0-255 bytes</th>
     <th>2 bytes</th>
