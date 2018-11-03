@@ -39,18 +39,26 @@ See [[Infinity - Known Devices]] for a list of devices.
 
 Typical Function Codes:
 
-    0x06 Response
+    0x02 ACK02
+    0x06 ACK06
          1 Byte Length, Data=0x00 – Seems to be an ACK to a write
          Variable Length > 3 bytes – a response to a read request
-    0x0B Read Request
+    0x0B READ_TABLE_BLOCK
          3 byte Length, Data=register of data to get
-    0x0C Write Request
+    0x0C WRITE_TABLE_BLOCK
          Variable Length > 3 bytes
          First 3 bytes of data are register to write
          Following bytes are data to write
-    0x15 Error?
+    0x10 CHANGE_TABLE_NAME
+    0x15 NACK
          1 Byte Length, Data=0x0A
          Not sure of this – think it is an error response
+    0x1E ALARM_PACKET
+    0x22 READ_OBJECT_DATA
+    0x62 READ_VARIABLE
+    0x63 WRITE_VARIABLE
+    0x64 AUTO_VARIABLE
+    0x75 READ_LIST
 
 In observation, Device 0x2001 and 0x1F01 always initiates a 0x0B or 0x0C, and the response is always 0x06 or 0x15.  There is an instance of Device 0x4001 sending a 0x0B function to 0x4101, but it is unknown what this is for, as there is no response.
 
