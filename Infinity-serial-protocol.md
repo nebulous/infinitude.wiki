@@ -10,15 +10,19 @@ Frames are variable length, as defined in the packet header.  Frames are termina
     <th rowspan="2">Checksum</th>
   </tr>
   <tr>
-    <th>2 bytes</th>
-    <th>2 bytes</th>
+    <th>1 bytes</th>
+    <th>1 bytes</th>
+    <th>1 bytes</th>
+    <th>1 bytes</th>
     <th>1 byte</th>
     <th>2 bytes</th>
     <th>1 byte</th>
   </tr>
   <tr>
     <td>Dest Address</td>
+    <td>Dest Bus</td>
     <td>Source Address</td>
+    <td>Source Bus</td>
     <td>Length</td>
     <td>Reserved</td>
     <td>Function</td>
