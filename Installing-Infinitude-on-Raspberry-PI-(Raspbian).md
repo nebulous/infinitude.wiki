@@ -76,47 +76,49 @@ To test things out, you can just start up Infinitude again and make sure things 
 
 
 ### Starting Infinitude at boot-up.
-Once you've run infinitude and are happy with your settings, we can add a few commands to the `/etc/rc.local` script which runs any time the pi enters a new user run-level (which it does when it boots).
+Once you've run Infinitude and are happy with your settings, we can create a new systemd service file which will start Infinitude at boot.
 
-Edit the /etc/rc.local with the following command
+To create the new systemd service, use the following command to open up the command line editor so we can create the codes for the service. The systemd services are located in `/etc/systemd/system/`
 
 ```
-sudo nano /etc/rc.local
+sudo nano /etc/systemd/system/infinitude.service
 ```
-
-Add the following immediately before the `exit 0` line of the file. Adjust the path to your /infinitude directory as necessary (if it's not in your 'pi' users home directory).
+This will open up a blank editor named infinitude.service
+Add the following code:
 ```
-## -- Begin additions for Infinitude
-# start up infinitude
-printf " Starting infinitude\n"
-originalwd=$(pwd) || true
+[Unit]
+Description=Infinitude HVAC control
+After=network-online.target
 
-cd /home/hvac/infinitude
-nohup /home/hvac/infinitude/infinitude daemon -l http://*:80 > /dev/null 2>&1 < /dev/null &
+[Service]
+Type=simple
+WorkingDirectory=/your/infinitude/path
+ExecStart=/your/infinitude/path/infinitude daemon -l http://:80
+Restart=always
+RestartSec=17
 
-if [ "$originalwd" ]; then
-  cd "$originalwd"
-fi
-## -- End Additions for Infinitude
-
-exit 0
+[Install]
+WantedBy=multi-user.target```
 ```
 
 Again, to exit the nano editor, press ctrl-x, type `Y` to save, and `enter` to accept the existing file name.
 
-In the example above, Infinitude exists in an 'hvac' user home directory, and is started up binding to all available network interfaces on port 80.
-In this example, the `nohup` command is used to fully detach the process from the rc.local script, and suppressing all output from appearing on the console or in logs, and to detach the input stream to avoid process hangs.
+In the example above, Infinitude is started up binding to all available network interfaces on port 80. You can change port 80 to the port of your choice
 
+Due to a problem with Raspbian reporting the network-online before the network interface is actually up: The restart portion of the code will give systemd another chance at starting Infinitude. https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=868650
+
+Then run the following to enable the infinitude service
+```
+sudo systemctl enable infinitude
+```
 The next time your pi starts up, infinitude should run automatically.
 
-You can test the script without rebooting with the following commands:
+You can see if infinitude is running with the following command:
 ```
-sudo systemctl daemon-reload
-sudo service rc.local restart
 ps -ef | grep 'infinitude'
 ```
 
-The last command should list out any processes with 'infinitude' in the command line.
+The command should list out any processes with 'infinitude' in the command line.
 
 An example of the last command output (if things succeed) would look like this.
 ```
