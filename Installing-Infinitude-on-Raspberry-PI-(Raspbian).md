@@ -98,7 +98,7 @@ Restart=always
 RestartSec=17
 
 [Install]
-WantedBy=multi-user.target```
+WantedBy=multi-user.target
 ```
 
 Again, to exit the nano editor, press ctrl-x, type `Y` to save, and `enter` to accept the existing file name.
