@@ -50,9 +50,10 @@ Proprietary ABCD port is really just RS485 serial(AB) and 24VAC(CD).
 </table>
 
 
- 
+The author has also gotten a cheap [MAX485-based rs485/ttl converter](https://amzn.to/2OAnRpl) working along with an [esp8266 board (nodemcu)](https://amzn.to/2KKANb7)to provide a wifi/tenet serial bridge to rs485 data. The esp8266 can also decode/encode frames in real time. Seen here lovingly mounted, hanging in mid-air, from its own wiring:
+<a href="https://amzn.to/2KKANb7">![nodemcu and max485 module connected to infinitude](https://i.imgur.com/ZDndJEN.jpg?1)</a>
 
-
+<a href="https://www.amazon.com/NodeMcu-Development-ESP8266-ESP-12F-Compatible/dp/B07M77H8HQ/ref=as_li_ss_il?keywords=wemos+d1&qid=1574438767&refinements=p_85:2470955011&rnid=2470954011&rps=1&sr=8-20&linkCode=li2&tag=sbec-20&linkId=d686ea6986f7b7ee1351ae40128752da&language=en_US" target="_blank"><img border="0" src="//ws-na.amazon-adsystem.com/widgets/q?_encoding=UTF8&ASIN=B07M77H8HQ&Format=_SL160_&ID=AsinImage&MarketPlace=US&ServiceVersion=20070822&WS=1&tag=sbec-20&language=en_US" ></a><img src="https://ir-na.amazon-adsystem.com/e/ir?t=sbec-20&language=en_US&l=li2&o=1&a=B07M77H8HQ" width="1" height="1" border="0" alt="" style="border:none !important; margin:0px !important;" />
 
 Be aware of RS485 adapters may use RS232 lines to drive the transceiver mode.  If this is true, disconnecting the software on the PC may drive the RS485 chip to transmit mode and stop all communication on the bus.  If this happens an error will show on the thermostat, but will go away if you remove the RS485 adapter from the bus.
 
