@@ -10,7 +10,7 @@ From a command line, execute the following:
 ```
 sudo apt-get update && sudo apt-get upgrade
 sudo apt-get install cpanminus libchi-perl libmojolicious-perl libdatetime-perl libxml-simple-perl libmoo-perl libjson-maybexs-perl libjson-perl libhash-asobject-perl libdata-parsebinary-perl libdigest-crc-perl libcache-perl libtest-longstring-perl libio-pty-perl
-cpanm -S WWW::Wunderground::API IO::Termios
+cpanm -S IO::Termios
 ```
 
 The first line, `sudo apt-get update && sudo apt-get upgrade` makes sure you've got the latest packages installed.
