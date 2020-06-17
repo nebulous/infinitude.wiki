@@ -23,7 +23,7 @@ If the optional `path` parameter is specified, drill down to more targeted data.
 - zone_id (1 thru 8)
 - hold: `on` or `off` (default `on`)
 - activity: `home`, `away`, `sleep`, `wake`, `manual` (default `home`)
-- until: `HH:MM` (defaults to an hour in the future. MM must be one of `00`,`15`,`30`,`45`)
+- until: `forever` or `HH:MM` (defaults to an hour in the future. MM must be one of `00`,`15`,`30`,`45`)
 
 **example**
 
