@@ -60,10 +60,10 @@ If you want to bind to 'all' the available network interfaces, use a `*`.
 ./infinitude daemon -m production -l http://*:80
 ```
 
-### Changing settings (tty, wunderground API key)
+### Changing settings
 Once you've run infinitude you'll find a file in the `infinitude` directory named `infinitude.json`.
 If you're not familiar with JSON, don't fret. It's just a text file. You can open it up with a text editor and 
-set the "serial\_tty" and "wunderground\_key" to something other than the defaults.
+set the "serial\_tty" to something other than the defaults.
 
 If you plan to use the Raspberry Pi UART, you'll need to change the `"serial_tty":"/dev/ttyUSB0"` portion to `"serial_tty":"/dev/ttyAMA0"`. See the notes below on using the Pi UART.
 
