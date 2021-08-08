@@ -22,7 +22,7 @@ Proprietary ABCD port is really just RS485 serial(AB) and 24VAC(CD).
     <tr>
       <td>C</td>
       <td>White</td>
-      <td>RS-485 common and 24v AC Neutral</td>
+      <td>RS-485 Common and 24v AC Neutral</td>
     </tr>
     <tr>
       <td>D</td>
@@ -31,7 +31,8 @@ Proprietary ABCD port is really just RS485 serial(AB) and 24VAC(CD).
     </tr>
   </tbody>
 </table>
-  
+
+The RS-485 bus runs at 38400 bps 8N1.
 
 [Discussion of the protocol is ongoing - Join In!](http://cocoontech.com/forums/topic/11372-carrier-infinity/page-6)
 
@@ -57,9 +58,11 @@ The author has also gotten a cheap [MAX485-based rs485/ttl converter](https://am
 
 Be aware that cheap RS485 adapters may use RS232 lines to drive the transceiver mode.  If this is true, disconnecting the software on the PC may drive the RS485 chip to transmit mode and stop all communication on the bus.  If this happens an error will show on the thermostat, but will go away if you remove the RS485 adapter from the bus.
 
-Miswiring can also lead to triggering the same fault, by disconnecting the adapter from the bus, the fault is going to be cleared. 
+Miswiring can also cause the same fault. By disconnecting the adapter from the bus, the fault will be cleared.
 
-According to [section 3 of TI's RS-485 Design Guide](https://www.ti.com/lit/an/slla272d/slla272d.pdf) RS-485 devices should be connected in a single loop ("daisy chain") with no star or stub connections. Sometimes you can get by with short stub connections but sometimes they will cause unreliable communication between all devices on the bus (not just your adapter). Some people have had issues if the wire gauge is not consistent across the entire system. Some people have had issues if the wires are not twisted (though because RS-485 is differential that should matter only for long runs in noisy environments).
+According to [section 3 of TI's RS-485 Design Guide](https://www.ti.com/lit/an/slla272d/slla272d.pdf) RS-485 devices should be connected in a single loop ("daisy chain") with no star or stub connections. Sometimes you can get by with a stub connection a few inches long, but a stub may cause unreliable communication between all devices on the bus (not just your adapter). Some people have had issues if the wire gauge is not consistent across the entire system. Some people have had issues if the wires are not twisted (though because RS-485 is differential that should matter only for long runs in noisy environments).
+
+High quality RS-485 adapters will have three terminals, A(D+), B(D-), and Common/Ground. You should connect those to A, B, and C, respectively, on the ABCD bus. You *should* connect C to RS-485 Common/Ground. You *must not* connect D to anything on your adapter.
 
 Serial data is 38400 8N1 and is mostly the thermostat sending requests for data and the air handler/outdoor units replying with it.
 
