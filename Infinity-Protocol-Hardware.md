@@ -22,7 +22,7 @@ Proprietary ABCD port is really just RS485 serial(AB) and 24VAC(CD).
     <tr>
       <td>C</td>
       <td>White</td>
-      <td>24v AC Common</td>
+      <td>RS-485 common and 24v AC Neutral</td>
     </tr>
     <tr>
       <td>D</td>
@@ -55,11 +55,11 @@ The author has also gotten a cheap [MAX485-based rs485/ttl converter](https://am
 
 <a href="https://www.amazon.com/NodeMcu-Development-ESP8266-ESP-12F-Compatible/dp/B07M77H8HQ/ref=as_li_ss_il?keywords=wemos+d1&qid=1574438767&refinements=p_85:2470955011&rnid=2470954011&rps=1&sr=8-20&linkCode=li2&tag=sbec-20&linkId=d686ea6986f7b7ee1351ae40128752da&language=en_US" target="_blank"><img border="0" src="//ws-na.amazon-adsystem.com/widgets/q?_encoding=UTF8&ASIN=B07M77H8HQ&Format=_SL160_&ID=AsinImage&MarketPlace=US&ServiceVersion=20070822&WS=1&tag=sbec-20&language=en_US" ></a><img src="https://ir-na.amazon-adsystem.com/e/ir?t=sbec-20&language=en_US&l=li2&o=1&a=B07M77H8HQ" width="1" height="1" border="0" alt="" style="border:none !important; margin:0px !important;" />
 
-Be aware of RS485 adapters may use RS232 lines to drive the transceiver mode.  If this is true, disconnecting the software on the PC may drive the RS485 chip to transmit mode and stop all communication on the bus.  If this happens an error will show on the thermostat, but will go away if you remove the RS485 adapter from the bus.
+Be aware that cheap RS485 adapters may use RS232 lines to drive the transceiver mode.  If this is true, disconnecting the software on the PC may drive the RS485 chip to transmit mode and stop all communication on the bus.  If this happens an error will show on the thermostat, but will go away if you remove the RS485 adapter from the bus.
 
-Miswiring can also lead to trigger the same fault, by disconnecting the adaptor from the bus, the fault is going to be cleared. 
+Miswiring can also lead to triggering the same fault, by disconnecting the adapter from the bus, the fault is going to be cleared. 
 
-Also connect the adaptor with the existing wires, do not use any jumper cables, the gauge is most likely not the same and they are not twisted. That could also lead to some errors. 
+According to [section 3 of TI's RS-485 Design Guide](https://www.ti.com/lit/an/slla272d/slla272d.pdf) RS-485 devices should be connected in a single loop ("daisy chain") with no star or stub connections. Sometimes you can get by with short stub connections but sometimes they will cause unreliable communication between all devices on the bus (not just your adapter). Some people have had issues if the wire gauge is not consistent across the entire system. Some people have had issues if the wires are not twisted (though because RS-485 is differential that should matter only for long runs in noisy environments).
 
 Serial data is 38400 8N1 and is mostly the thermostat sending requests for data and the air handler/outdoor units replying with it.
 
