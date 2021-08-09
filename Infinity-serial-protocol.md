@@ -47,7 +47,7 @@ In practice for home use, the bus byte is always 0x01 and PID/EXT bytes are alwa
     Func: Function of the packet – read/write/etc (see below)
     Checksum: CRC16 checksum over header and data
 
-See [[Infinity - Known Devices]] for a list of devices.
+See [[Infinity - Known Devices]] for the addresses of known devices.
 
 Typical function codes:
 
