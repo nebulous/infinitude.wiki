@@ -2,7 +2,7 @@ RS-485 is a half duplex, multi-master bus. Nothing prevents two devices from sen
 
 Frames consist of an 8 byte header, variable length data, and finally a CRC16 checksum over the header and data.
 
-All devices receive all data and ignore frames not addressed to them. When a device receives a frame with a valid checksum and its own address as destination, it responds with a positive acknowledgement (`ACK02` or `ACK06`) or a negative acknowledgement (`NAK`). The sending device reissues the frame if it does not receive an acknowledgement, as a collision or other data corruption may have occurred.
+All devices receive all data and ignore frames not addressed to them. When a device receives a frame with a valid checksum and its own address as destination, it responds with a positive acknowledgement (`ACK02` or `ACK06`) or a negative acknowledgement (`NAK`). The sending device resends the frame if it does not receive an acknowledgement, as a collision or other data corruption may have occurred.
 
 The thermostat (address 2001) is usually the master, with other devices responding to its requests. The SAM (address 9201, if present) is sometimes the master, usually sending frames to the thermostat. The small number of masters means there are relatively few collisions.
 
