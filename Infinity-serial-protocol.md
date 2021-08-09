@@ -75,6 +75,6 @@ Other function codes:
     0x64 AUTO_VARIABLE -> "AUTO"
     0x75 READ_LIST -> "LIST"
 
-In observation, Device 0x2001 and 0x1F01 always initiates a 0x0B or 0x0C, and the response is always 0x06 or 0x15.  There is an instance of Device 0x4001 sending a 0x0B function to 0x4101, but it is unknown what this is for, as there is no response.
+In observation, the thermostat (device 2001 or 1F01) always initiates a READ(0x0B) or WRITE(0x0C), and the response is always ACK06(0x06) or NAK(0x15).  There is an instance of Device 0x4001 sending a READ(0x0B) frame to 0x4101, but it is unknown what this is for, as there is no response.
 
-A broadcast frame (destination address f1f1) generally comes from 2001 and means that all devices should do something with it. We have observed only two cases of broadcasts so far: three requests from 1F01 (a touch thermostat) at startup time, and a regular broadcast of date and time from the thermostat.
+A broadcast frame (destination address F1F1) generally comes from 2001 and means that all devices should do something with it. We have observed only two cases of broadcasts so far: three requests from 1F01 (a touch thermostat) at startup time, and a regular broadcast of date and time from the thermostat.
