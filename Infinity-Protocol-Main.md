@@ -3,7 +3,7 @@ The information in here is not official documentation from Bryant/Carrier.  It w
 [[Infinity Protocol Hardware]]
 This page talks about the physical protocol.
 
-[[Infinity Serial Protocol]]
+[[Infinity Framing Protocol]]
 This page talks about the frames passed on the buss and their format.
 
 [[Infinity - Interpreting Data]]
