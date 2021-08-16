@@ -1,14 +1,27 @@
 When data is read to or written from a device, it must have a way to address this data.  We refer to this entire address as a "register".  This nomenclature is taken from ModBUS, an industrial protocol.  It seems that this is always 3 bytes, and first byte is always 0x00.  Often times this first byte is ignored since we only assume is it part of the register address.
 
-Entire registers are read or written at once.  Generally, the read and write requests only originate from the thermostat or possibly SAM (not verified)
+Entire registers are read or written at once. Most read and write requests originate from the thermostat; if a SAM is in the system it can originate read and write requests directed to the thermostat.
 
-After probing the registers in devices, there is a structure:
+  | Register | Our Name  | Device Type | Fields | Notes |
+  | ----- | ------------ | ----------- | ------ | ----- |
+  | 0104  | DeviceInfo   | all         | char module_name[48], firmware_version[16], model_number[20], serial_number[36] |
+  | 0306  | AirHandler06 | airhandler  | uint8 unknown; uint16 blower_rpm; *more unknowns* | "all" airhandlers report blower RPM |
+  | 0308  | WriteDamper  | damper ctrl | uint8 damper_position_for_zone[8] | damper controller will ignore either first 4 or last 4 zones |
+  | 0316  | AirHandler16 | airhandler  | uint8 state, unknown[3]; uint16 airflow_cfm; *more unknowns* | some airhandlers do not report CFM airflow |
+  | 0319  | ReadDamper  | damper ctrl | uint8 damper_position_for_zone[8] | either first 4 or last 4 zones will be 0xff (not present) |
+  | 3b02 | TStatCurrentParams | thermostat | uint8 temp_for_zone[8], humidity_for_zone[8], unknown; int8 outdoor_air_temp; uint8 unoccupied_zones_bitmap, mode, unknown[5], zone_displayed |
+  | 3b03 | TStatZoneParams    | thermostat | uint8 fanmode_for_zone[8], zones_holding_bitmap, heat_setpoint_for_zone[8], cool_setpoint_for_zone[8], humidity_setpoint_for_zone[8], fan_auto_config, unknown; uint16 hold_duration_for_zone[8]; char name_for_zone[8][12] |
+  | 3b04 | TStatVacationParams | thermostat | uint8 vacation_active; uint16 days_times7; uint8 mintemp, maxtemp, minhumidity, maxhumidity, fanmode |
+  | 3e01 | HeatPump01 | some heatpumps | uint16 outside_temp_times16, coil_temp_times16, *more unknowns* |
+  | 3e02 | HeatPump02 | heatpump, compressor | uint8 stage | shift right by 1 to get the stage number |
+
+When learning about an unknown register, you can make use of a structure:
 
     0x0201 00 21 53 59 53 54 49 4d 45 20 00 19 03 13 01 03 03 03 03
     0x0202 0d 36 06               
     0x0203 05 0c 0a 
 
-We have discovered that the high byte of the register relates to a table, and the low byte refers to a row in that table.  This is how to interpret the data from the 0x02 table above, starting after 0x0201:
+The high byte of the register is the table number, and the low byte is the row in that table.  This is how to interpret the data from the 0x02 table above, starting after 0x0201:
 
 * 0021 - unknown
 * The next 8 bytes are the name of the table = 53595354494d4520 is SYSTIME with a trailing space (ascii)
