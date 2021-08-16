@@ -26,8 +26,8 @@ The thermostat (address 2001) is usually the master, with other devices respondi
     <th>1 byte</th>
   </tr>
   <tr>
-    <td>Dest Address</td>
-    <td>Dest Bus</td>
+    <td>Destination Address</td>
+    <td>Destination Bus</td>
     <td>Source Address</td>
     <td>Source Bus</td>
     <td>Length</td>
@@ -41,29 +41,24 @@ The thermostat (address 2001) is usually the master, with other devices respondi
 
 In practice for home use, the bus byte is always 0x01 and PID/EXT bytes are always 0x00.
 
-    Dest: Destination Device of the frame
-    Src:  Source Device of the frame (where the response will be sent)
-    Length: Length in bytes of the data, excluding header and checksum
-    Func: Function of the packet – read/write/etc (see below)
-    Checksum: CRC16 checksum over header and data
-
-See [[Infinity - Known Devices]] for the addresses of known devices.
+* See [[Infinity - Known Devices]] for possible addresses; 0xf1f1 is the broadcast destination address
+* The source address of a READ or WRITE frame is where the acknowledgement will be sent
+* The length is the length in bytes of the data, excluding header and checksum
+* The function is READ, WRITE, ACK06, etc. -- see below
+* The checksum is CRC16 over header and data
 
 Typical function codes:
 
     0x02 ACK02 -> "ACK02"
     0x06 ACK06 -> "ACK06"
-         1 byte length, Data=0x00 – seems to be an ACK to a write
-         length > 3 bytes – a variable-length response to a read request
+         if length = 1 and data = 0x00 -– acknowledges a WRITE frame
+         if length > 3 bytes -– a response to a READ frame; the first three data bytes are the register number and the remaining bytes are the contents of the register
     0x0B READ_TABLE_BLOCK -> "READ"
-         3 byte length, Data=register of data to get
+         length = 3 -- the register number to read
     0x0C WRITE_TABLE_BLOCK -> "WRITE"
-         length > 3 bytes
-         First 3 bytes of data are register to write
-         Following bytes are data to write
+         length > 3 bytes -- the first three data bytes are the register number and the remaining bytes are the new contents of the register
     0x15 NACK -> "NACK"
-         1 byte length, Data=0x0A
-         Negative acknowledgement -- no such table, table not writable, invalid data, function not supported
+         length = 1 and data = 0x0A -- negative acknowledgement: no such table, table not writable, invalid data, function not supported
 
 Other function codes:
 
@@ -75,6 +70,6 @@ Other function codes:
     0x64 AUTO_VARIABLE -> "AUTO"
     0x75 READ_LIST -> "LIST"
 
-In observation, the thermostat (device 2001 or 1F01) always initiates a READ(0x0B) or WRITE(0x0C), and the response is always ACK06(0x06) or NAK(0x15).  There is an instance of Device 0x4001 sending a READ(0x0B) frame to 0x4101, but it is unknown what this is for, as there is no response.
+In observation, the thermostat (device 2001 or 1F01) always initiates a READ(0x0B) or WRITE(0x0C), and the response is always ACK06(0x06) or NAK(0x15). There is an instance of Device 0x4001 sending a READ(0x0B) frame to 0x4101, but it is unknown what this is for, as there is no response.
 
-A broadcast frame (destination address F1F1) generally comes from 2001 and means that all devices should do something with it. We have observed only two cases of broadcasts so far: three requests from 1F01 (a touch thermostat) at startup time, and a regular broadcast of date and time from the thermostat.
+The thermostat regularly broadcasts (destination address F1F1) the date and time. A touch thermostat with source address 1F01 was reported to make additional broadcasts at startup time.
