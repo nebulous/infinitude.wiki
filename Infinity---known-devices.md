@@ -1,6 +1,6 @@
 This is a list of devices that are active on the bus, or were requested during initial startup.  Items with questions marks are merely guesses.
 
-</style><table >
+<table >
 <tr><th>Type</th><th>Address</th><th>Description(s)</th><th>Verified Models</th></tr>
  <tr><td>Device Interfaces?</td><td>0E</td><td>NIM?</td><td>&nbsp;</td></tr>
  <tr><td>System Initializer?</td><td>1F</td><td>&nbsp;</td><td>&nbsp;</td></tr>
