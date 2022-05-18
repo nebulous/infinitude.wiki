@@ -42,8 +42,16 @@ Years ago [this thread](http://cocoontech.com/forums/topic/11372-carrier-infinit
   <td>These adapters are cheap, in stock, and work seamlessly with Raspbian Buster (and probably many other devices).</td>
 </tr>
 <tr>
+  <td><a href="https://www.amazon.com/gp/product/B07L2VLY5D">Waveshare USB to RS232, RS485, & TTL with FTDI FT232RL</a></td>
+  <td>Low cost industrial adapter and built off well supported FTDI FT232RL chipset.  Additional data available on <a href="https://www.waveshare.com/usb-to-rs232-485-ttl.htm">product website</a></td>
+</tr>
+<tr>
   <td><a href="https://www.amazon.com/gp/product/B07C1TC165">USR-TCP232-410s Ethernet RS-485 adapter</a></td>
   <td>These are more expensive and require setup, but they also work well and they don't require you to put a computer near your furnace. You can even use a PoE splitter to power it.</td>
+</tr>
+<tr>
+  <td><a href="https://www.amazon.com/dp/B07RRS77WQ">Waveshare Ethernet RS-485 adapter</a></td>
+  <td>Lower cost version of above with similar features. Additional data available on <a href="https://www.waveshare.com/rs485-to-eth.htm">product website</a></td>
 </tr>
 <tr>
   <td><a href="https://www.amazon.com/gp/product/B009SIDMNM">KEDSUM [no longer available]</a></td>
