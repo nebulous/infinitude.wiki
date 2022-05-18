@@ -43,7 +43,7 @@ Years ago [this thread](http://cocoontech.com/forums/topic/11372-carrier-infinit
 </tr>
 <tr>
   <td><a href="https://www.amazon.com/gp/product/B07L2VLY5D">Waveshare USB to RS232, RS485, & TTL with FTDI FT232RL</a></td>
-  <td>Low cost industrial adapter and built off well supported FTDI FT232RL chipset.  Additional data available on <a href="https://www.waveshare.com/usb-to-rs232-485-ttl.htm">product website</a></td>
+  <td>Low cost industrial adapter and built off well supported FTDI FT232RL chipset.  Jumper on board to enable or disable 120ohm termination resistor.  Additional data available on <a href="https://www.waveshare.com/usb-to-rs232-485-ttl.htm">product website</a></td>
 </tr>
 <tr>
   <td><a href="https://www.amazon.com/gp/product/B07C1TC165">USR-TCP232-410s Ethernet RS-485 adapter</a></td>
