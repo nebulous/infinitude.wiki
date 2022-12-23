@@ -68,7 +68,7 @@ High quality RS-485 adapters will have three terminals, A(D+), B(D-), and Common
 According to [section 3 of TI's RS-485 Design Guide](https://www.ti.com/lit/an/slla272d/slla272d.pdf) RS-485 devices ideally should be connected in a single loop ("daisy chain") with no star or stub connections. Sometimes you can get by with a stub connection a foot or two long, but a stub may cause unreliable communication between all devices on the bus (not just your adapter). Some people have had issues if the wire gauge is not consistent across the entire system. Some people have had issues if the wires are not twisted (though because RS-485 is differential that should matter only for long runs in noisy environments).
 
 The author has also gotten a cheap [MAX485-based rs485/ttl converter](https://amzn.to/2OAnRpl) working along with an [esp8266 board (nodemcu)](https://amzn.to/3HYokPB)to provide a wifi/telnet serial bridge to rs485 data. The esp8266 can also decode/encode frames in real time. Seen here lovingly mounted, hanging in mid-air, from its own wiring:
-<a href="https://amzn.to/2KKANb7">![nodemcu and max485 module connected to infinitude](https://i.imgur.com/ZDndJEN.jpg?1)</a>
+<a href="https://amzn.to/3HYokPB">![nodemcu and max485 module connected to infinitude](https://i.imgur.com/ZDndJEN.jpg?1)</a>
 
 It's far simpler, safer, and only _slightly_ more expensive to use an [opto-isolated auto-sensing module](https://amzn.to/3BXZSdn) however.
 
