@@ -4,6 +4,7 @@ Here's a tutorial to configure Infinitude proxy container(s) using the Portainer
 2) Launch Portainer and continue with the applicable step (3) below...
 
 If you intend to run a single instance of the Infinitude proxy, follow these instructions:
+
 3) Navigate to Containers -> Add Container
 4) Enter nebulous/infinitude:latest for the "Image"
 5) Click "Network" under "Advanced container settings" and change the network type to "host"
@@ -11,6 +12,7 @@ If you intend to run a single instance of the Infinitude proxy, follow these ins
 7) Click "Deploy the container" and continue with step (8) below
 
 If you intend to run two or more instances of the Infinitude proxy, follow these instructions:
+
 3) On the left menu, click "Stacks"
 4) Click "+ Add Stack"
 5) Enter a name like "infinitude_stack" in the name field
@@ -52,7 +54,6 @@ services:
 ```
 
 7) Click "Deploy the stack"
-
 8) Set the proxy address on your thermostat(s) to the IP address of Home Assistant. Set the port to 3000 (3001 for thermostat #2, etc.)
 9) Navigate to http://ip.of.homeassistant:3000 to verify Infinitude is running and that you can see your thermostat state
 10) Install this custom component: https://github.com/MizterB/homeassistant-infinitude
