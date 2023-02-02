@@ -65,7 +65,7 @@ Once you've run infinitude you'll find a file in the `infinitude` directory name
 If you're not familiar with JSON, don't fret. It's just a text file. You can open it up with a text editor and 
 set the "serial\_tty" to something other than the defaults.
 
-If you plan to use the Raspberry Pi UART, you'll need to change the `"serial_tty":"/dev/ttyUSB0"` portion to `"serial_tty":"/dev/ttyAMA0"`. See the notes below on using the Pi UART.
+If you plan to use the Raspberry Pi UART, you'll need to change the `"serial_tty":"/dev/ttyUSB0"` portion to `"serial_tty":"/dev/ttyAMA0"`.  If you **do not plan** to use the Pi UART, you should change "serial_tty":"/dev/ttyUSB0"` to `"serial_tty":""`. See the notes below on using the Pi UART.
 
 ```
 nano ./infinitude/infinitude.json
@@ -74,6 +74,7 @@ Then, edit your file, when done, press `ctrl-x`, answer `y` when you're asked if
 
 To test things out, you can just start up Infinitude again and make sure things work as expected.
 
+Over time, Infinitude can write a large number of entries to logs which consumes memory and could eventually result in a lot of swapping (contributing to SD card failure). You can observe the memory usage using the `top` command and entering `shift-M` to sequence the listed processes by top memory use. It might be good to check this periodically after install.  Infinitude will show up as a perl process. Without providing specific recommendations here, consider limiting journalctl on the pi. That can be done by size, relative date, or setting it to volatile.  (Log entries can be found in /var/log/daemon.log) 
 
 ### Starting Infinitude at boot-up.
 Once you've run Infinitude and are happy with your settings, we can create a new systemd service file which will start Infinitude at boot.
