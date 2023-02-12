@@ -6,7 +6,7 @@ Entire registers are read or written at once. Most read and write requests origi
   | ----- | ------------ | ----------- | ------ | ----- |
   | 0104  | DeviceInfo   | all         | char module_name[48], firmware_version[16], model_number[20], serial_number[36] |
   | 0202  | SysTime      | thermostat  | uint8 hour, minute | stat writes every minute to broadcast address f1f1 |
-  | 0306  | AirHandler06 | airhandler  | uint8 unknown; uint16 blower_rpm; *more unknowns* | "all" airhandlers report blower RPM |
+  | 0306  | AirHandler06 | airhandler  | uint8 unknown; uint16 blower_rpm; unknown[3]; uint8 gas_valve_onoff ; unknown[3] | "all" airhandlers report blower RPM. gas_valve_onoff reflects gas valve on/off status on (at least) Bryant 987M | 
   | 0308  | WriteDamper  | damper ctrl | uint8 damper_position_for_zone[8] | damper controller will ignore either first 4 or last 4 zones |
   | 0316  | AirHandler16 | airhandler  | uint8 state, unknown[3]; uint16 airflow_cfm; *more unknowns* | some airhandlers do not report CFM airflow |
   | 0319  | ReadDamper  | damper ctrl | uint8 damper_position_for_zone[8] | either first 4 or last 4 zones will be 0xff (not present) |
