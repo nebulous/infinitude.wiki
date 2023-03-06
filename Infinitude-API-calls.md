@@ -12,9 +12,18 @@ returns system configuration as seen by the infinitude client
 
 If the optional `path` parameter is specified, drill down to more targeted data.
 
-`/api/config/blight` returns backlight level
+for example:
 
-`/api/config/mode` returns current mode
+- `/api/config/blight` returns backlight level
+- `/api/config/mode` returns current mode
+- `/api/config/humidityAway/humidifier` returns the value of key `humidifier` in the `humidityAway` structure.
+
+To mutate one of the above, use POST or PUT. eg
+```
+POST /api/config
+
+blight=2
+```
 
 #### set hold
 `/api/:zone_id/hold`
