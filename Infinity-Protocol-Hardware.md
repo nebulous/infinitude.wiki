@@ -70,7 +70,7 @@ According to [section 3 of TI's RS-485 Design Guide](https://www.ti.com/lit/an/s
 The author has also gotten a cheap [MAX485-based rs485/ttl converter](https://amzn.to/2OAnRpl) working along with an [esp8266 board (nodemcu)](https://amzn.to/3HYokPB)to provide a wifi/telnet serial bridge to rs485 data. The esp8266 can also decode/encode frames in real time. Seen here lovingly mounted, hanging in mid-air, from its own wiring:
 <a href="https://amzn.to/3HYokPB">![nodemcu and max485 module connected to infinitude](https://i.imgur.com/ZDndJEN.jpg?1)</a>
 
-It's far simpler, safer, and only _slightly_ more expensive to use an [opto-isolated auto-sensing module](https://amzn.to/3BXZSdn) however.
+It's far simpler, and only _slightly_ more expensive to use an [auto-sensing module](https://amzn.to/3BXZSdn) however.
 
 Be aware that cheap RS485 adapters (especially older ones) may use RS232 lines to drive the transceiver mode.  If this is true, disconnecting the software on the PC may drive the RS485 chip to transmit mode and stop all communication on the bus.  If this happens an error will show on the thermostat, but will go away if you remove the RS485 adapter from the bus.
 
