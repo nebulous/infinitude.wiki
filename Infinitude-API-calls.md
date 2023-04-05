@@ -1,6 +1,4 @@
-The following is subject to change. In particular, Infinitude will likely disable modifications using http GET requests. Presently any http verb works. 
-
-All requests are relative to your instance of Infinitide.
+All requests are relative to your instance of Infinitude.
 
 #### get system variables
 `/api/config/<path>`
@@ -23,6 +21,11 @@ To mutate one of the above, use POST or PUT. eg
 POST /api/config
 
 blight=2
+```
+
+Despite not being correctly RESTy, Infinitude will also allow mutations with the GET verb, but one must make their intentions explicit to Infinitude with a `set_changes` flag. eg
+```
+GET /api/config?blight=10&set_changes=true
 ```
 
 #### set hold
