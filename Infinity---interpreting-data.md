@@ -12,7 +12,7 @@ Entire registers are read or written at once. Most read and write requests origi
   | 0316  | AirHandler16 | airhandler  | uint8 state, unknown[3]; uint16 airflow_cfm; *more unknowns* | some airhandlers do not report CFM airflow |
   | 0319  | ReadDamper  | damper ctrl | uint8 damper_position_for_zone[8] | either first 4 or last 4 zones will be 0xff (not present) |
   | 0402  | Furnace | 987M furnace | unknown[31]; uint8 gas_valve_percent; unknown[1] | gas_valve_percent (on a 987M) contains the percentage-open status of the furnace gas valve between 40 and 100%. it does NOT go to 0 when the gas valve is closed; you have to look at gas_valve_onoff for that.
-  | 0604  | OutdoorUnit6 | compressor | unknown[2], uint16 compressor_rpm, *more unknowns* | Compressor RPM (observed on 186CNV cooling-only outdoor unit)
+  | 0604  | OutdoorUnit6 | compressor | 
   | 3b02 | TStatCurrentParams | thermostat | uint8 temp_for_zone[8], humidity_for_zone[8], unknown; int8 outdoor_air_temp; uint8 unoccupied_zones_bitmap, mode, unknown[5], zone_displayed | unknown[2], uint16 compressor_rpm, *more unknowns* | Compressor RPM (observed on 186CNV cooling-only outdoor unit)
   | 3b03 | TStatZoneParams    | thermostat | uint8 fanmode_for_zone[8], zones_holding_bitmap, heat_setpoint_for_zone[8], cool_setpoint_for_zone[8], humidity_setpoint_for_zone[8], fan_auto_config, unknown; uint16 hold_duration_for_zone[8]; char name_for_zone[8][12] |
   | 3b04 | TStatVacationParams | thermostat | uint8 vacation_active; uint16 days_times7; uint8 mintemp, maxtemp, minhumidity, maxhumidity, fanmode |
