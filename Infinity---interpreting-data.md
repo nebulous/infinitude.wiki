@@ -6,7 +6,7 @@ Entire registers are read or written at once. Most read and write requests origi
   | ----- | ------------ | ----------- | ------ | ----- |
   | 0104  | DeviceInfo   | all         | char module_name[48], firmware_version[16], model_number[20], serial_number[36] |
   | 0202  | SysTime      | thermostat  | uint8 hour, minute | stat writes every minute to broadcast address f1f1 |
-  | 0306  | AirHandler06 | airhandler  | uint8 unknown; uint16 blower_rpm; unknown[3]; uint8 gas_valve_onoff ; unknown[3] | "all" airhandlers report blower RPM. gas_valve_onoff reflects gas valve on/off status on (at least) Bryant 987M | 
+  | 0306  | AirHandler06 | airhandler  | uint8 unknown; uint16 blower_rpm; unknown[3]; uint8 gas_valve_onoff ; unknown[3] | "all" airhandlers report blower RPM. gas_valve_onoff reflects gas valve on/off status on (at least) Bryant 987M [(see gas_valve_onoff endnote)](#Endnotes) | 
   | 0307  | AirHandler07 | airhandler | uint8 hum_status; unknown[3] | On my Bryant 987M, hum_status is 0x00 when connected humidifer is off, 0x01 when humidifier on
   | 0308  | WriteDamper  | damper ctrl | uint8 damper_position_for_zone[8] | damper controller will ignore either first 4 or last 4 zones |
   | 0316  | AirHandler16 | airhandler  | uint8 state, unknown[3]; uint16 airflow_cfm; *more unknowns* | some airhandlers do not report CFM airflow |
@@ -101,3 +101,7 @@ Coil temps and stage</td><td>264AN / 25HNB624A003</td></tr>
  </tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
  <tr><td>80</td><td>0x34</td><td>??</td><td>&nbsp;</td></tr>
 </table>
+
+# Endnotes
+
+gas_valve_onoff: I added this variable to the wiki based on my observations on one Bryant 987M-based system, but I have now had a chance to closely observe a second such system and this variable does not accurately reflect the status of the 987M furnace's gas valve on that system. I am investigating and will update this page with my findings. 
