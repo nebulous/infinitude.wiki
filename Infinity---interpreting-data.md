@@ -6,13 +6,13 @@ Entire registers are read or written at once. Most read and write requests origi
   | ----- | ------------ | ----------- | ------ | ----- |
   | 0104  | DeviceInfo   | all         | char module_name[48], firmware_version[16], model_number[20], serial_number[36] |
   | 0202  | SysTime      | thermostat  | uint8 hour, minute | stat writes every minute to broadcast address f1f1 |
-  | 0306  | AirHandler06 | airhandler  | uint8 unknown; uint16 blower_rpm; unknown[3]; uint8 gas_valve_onoff ; unknown[3] | "all" airhandlers report blower RPM. gas_valve_onoff reflects gas valve on/off status on (at least) Bryant 987M [(see gas_valve_onoff endnote)](#Endnotes) | 
+  | 0306  | AirHandler06 | airhandler  | uint8 unknown; uint16 blower_rpm; unknown[7] | "all" airhandlers report blower RPM. | 
   | 0307  | AirHandler07 | airhandler | uint8 hum_status; unknown[3] | On my Bryant 987M, hum_status is 0x00 when connected humidifer is off, 0x01 when humidifier on
   | 0308  | WriteDamper  | damper ctrl | uint8 damper_position_for_zone[8] | damper controller will ignore either first 4 or last 4 zones |
-  | 0316  | AirHandler16 | airhandler  | uint8 state, unknown[3]; uint16 airflow_cfm; *more unknowns* | some airhandlers do not report CFM airflow |
+  | 0316  | AirHandler16 | airhandler  | uint8 state, unknown[3]; uint16 airflow_cfm; *more unknowns* | some airhandlers do not report CFM airflow. state: 00=no_heat, 01=low_heat, 02=med_heat, 03=high_heat |
   | 0319  | ReadDamper  | damper ctrl | uint8 damper_position_for_zone[8] | either first 4 or last 4 zones will be 0xff (not present) |
   | 0604  | OutdoorUnit6 | compressor | unknown[2], uint16 compressor_rpm, *more unknowns* | Compressor RPM (observed on 186CNV cooling-only outdoor unit) |
-  | 0402  | Furnace | 987M furnace | unknown[31]; uint8 gas_valve_percent; unknown[1] | gas_valve_percent (on a 987M) contains the percentage-open status of the furnace gas valve between 40 and 100%. it does NOT go to 0 when the gas valve is closed; you have to look at gas_valve_onoff for that.
+  | 0402  | Furnace | 987M furnace | unknown[31]; uint8 gas_valve_percent; unknown[1] | gas_valve_percent (on a 987M) contains the percentage-open status of the furnace gas valve between 40 and 100%. it does NOT go to 0 when the gas valve is closed; you have to look at the 'state' variable in 0316 for that.
   | 3b02 | TStatCurrentParams | thermostat | uint8 temp_for_zone[8], humidity_for_zone[8], unknown; int8 outdoor_air_temp; uint8 unoccupied_zones_bitmap, mode, unknown[5], zone_displayed |
   | 3b03 | TStatZoneParams    | thermostat | uint8 fanmode_for_zone[8], zones_holding_bitmap, heat_setpoint_for_zone[8], cool_setpoint_for_zone[8], humidity_setpoint_for_zone[8], fan_auto_config, unknown; uint16 hold_duration_for_zone[8]; char name_for_zone[8][12] |
   | 3b04 | TStatVacationParams | thermostat | uint8 vacation_active; uint16 days_times7; uint8 mintemp, maxtemp, minhumidity, maxhumidity, fanmode |
@@ -103,5 +103,3 @@ Coil temps and stage</td><td>264AN / 25HNB624A003</td></tr>
 </table>
 
 # Endnotes
-
-gas_valve_onoff: I added this variable to the wiki based on my observations on one Bryant 987M-based system, but I have now had a chance to closely observe a second such system and this variable does not accurately reflect the status of the 987M furnace's gas valve on that system. I am investigating and will update this page with my findings. 
