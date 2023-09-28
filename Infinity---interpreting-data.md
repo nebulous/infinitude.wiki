@@ -9,7 +9,7 @@ Entire registers are read or written at once. Most read and write requests origi
   | 0306  | AirHandler06 | airhandler  | uint8 unknown; uint16 blower_rpm; unknown[7] | "all" airhandlers report blower RPM. | 
   | 0307  | AirHandler07 | airhandler | uint8 hum_status; unknown[3] | On my Bryant 987M, hum_status is 0x00 when connected humidifer is off, 0x01 when humidifier on
   | 0308  | WriteDamper  | damper ctrl | uint8 damper_position_for_zone[8] | damper controller will ignore either first 4 or last 4 zones |
-  | 0316  | AirHandler16 | airhandler  | uint8 state, unknown[3]; uint16 airflow_cfm; *more unknowns* | some airhandlers do not report CFM airflow. state: 00=no_heat, 01=low_heat, 02=med_heat, 03=high_heat |
+  | 0316  | AirHandler16 | airhandler  | uint8 state, unknown[3]; uint16 airflow_cfm; uint8 unknown; uint16 static_pressure; *more unknowns* | some airhandlers do not report CFM airflow. state: 00=no_heat, 01=low_heat, 02=med_heat, 03=high_heat. static pressure in in-wc is static_pressure/65536 |
   | 0319  | ReadDamper  | damper ctrl | uint8 damper_position_for_zone[8] | either first 4 or last 4 zones will be 0xff (not present) |
   | 0402  | Furnace | 987M furnace | unknown[31]; uint8 gas_valve_percent; unknown[1] | gas_valve_percent (on a 987M) contains the percentage-open status of the furnace gas valve between 40 and 100%. it does NOT go to 0 when the gas valve is closed; you have to look at the 'state' variable in 0316 for that. |
   | 0604  | OutdoorUnit6 | compressor | unknown[2], uint16 compressor_rpm, *more unknowns* | Compressor RPM (observed on 186CNV cooling-only outdoor unit) |
