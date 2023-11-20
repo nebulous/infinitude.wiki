@@ -6,6 +6,8 @@ All devices receive all data and ignore frames not addressed to them. When a dev
 
 The thermostat (address 2001) is usually the master, with other devices responding to its requests. The SAM (address 9201, if present) is sometimes the master, usually sending frames to the thermostat. The small number of masters means there are relatively few collisions.
 
+[Katai Struct frame definition](https://github.com/nebulous/infinitesp/blob/main/ccn.ksy)
+
 <table>
   <tr>
     <th colspan="12">Frame</th>
