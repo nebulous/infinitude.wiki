@@ -51,7 +51,7 @@ Years ago [this thread](http://cocoontech.com/forums/topic/11372-carrier-infinit
 </tr>
 <tr>
   <td><a href="https://amzn.to/3jt8GBh">Waveshare Ethernet RS-485 adapter</a></td>
-  <td>Lower cost version of above with similar features. Additional data available on <a href="https://www.waveshare.com/rs485-to-eth.htm">product website</a></td>
+  <td>Lower cost version of above with similar features. Additional data available on <a href="https://www.waveshare.com/rs485-to-eth.htm">product website</a> *this is what @nebulous currently uses</td>
 </tr>
 <tr>
   <td><a href="https://www.amazon.com/gp/product/B009SIDMNM">CH340T USB adapter</a></td>
