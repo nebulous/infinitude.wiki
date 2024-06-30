@@ -7,7 +7,7 @@ Entire registers are read or written at once. Most read and write requests origi
   | 0104  | DeviceInfo   | all         | char module_name[48], firmware_version[16], model_number[20], serial_number[36] |
   | 0202  | SysTime      | thermostat  | uint8 hour, minute | stat writes every minute to broadcast address f1f1 |
   | 0304  | OutdoorUnit2 | compressor | unknown[7]; uint8 line_voltage; unknown[8] | |
-  | 0306  | AirHandler06 | airhandler  | uint8 unknown; uint16 blower_rpm; unknown[7] | "all" airhandlers report blower RPM. | 
+  | 0306  | AirHandler06 | airhandler  | uint8 unknown; uint16 blower_rpm; uint16 indoor_airflow_cfm; unknown[5] | "all" airhandlers report blower RPM. Indoor Airflow CFM appears to update more frequent than 0316. | 
   | 0307  | AirHandler07 | airhandler | uint8 hum_status; unknown[3] | On my Bryant 987M, hum_status is 0x00 when connected humidifer is off, 0x01 when humidifier on
   | 0308  | WriteDamper  | damper ctrl | uint8 damper_position_for_zone[8] | damper controller will ignore either first 4 or last 4 zones |
   | 0316  | AirHandler16 | airhandler  | uint8 state, unknown[3]; uint16 airflow_cfm; uint8 unknown; uint16 static_pressure; *more unknowns* | some airhandlers do not report CFM airflow. state: 00=no_heat, 01=low_heat, 02=med_heat, 03=high_heat. static pressure in in-wc is static_pressure/65536 |
