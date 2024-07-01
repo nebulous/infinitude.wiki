@@ -6,6 +6,8 @@ Entire registers are read or written at once. Most read and write requests origi
   | ----- | ------------ | ----------- | ------ | ----- |
   | 0104  | DeviceInfo   | all         | char module_name[48], firmware_version[16], model_number[20], serial_number[36] |
   | 0202  | SysTime      | thermostat  | uint8 hour, minute | stat writes every minute to broadcast address f1f1 |
+  | 0302  | OutdoorUnit2 | compressor | unknown[2]; uint16 outdoor_air_temp*16, unknown[2]; uint16 outdoor_coil_temp*16; unknown[2]; uint16 suction_temp*16; unknown[2]; uint16 superheat_temp*16; unknown[2]; uint16 unknown_temp*16; unknown[2]; uint16 discharge_temp*16 | Observed on 24VNA9. Based on pattern, 1st unknown byte may be Temp Unit (degF=01)? |
+  | 0303  | OutdoorUnit2 | compressor | unknown[2]; uint16 suction_pressure*16 | Observed on 24VNA9. Units of psi |
   | 0304  | OutdoorUnit2 | compressor | unknown[7]; uint8 line_voltage; unknown[8] | |
   | 0306  | AirHandler06 | airhandler  | uint8 unknown; uint16 blower_rpm; uint16 indoor_airflow_cfm; unknown[5] | "all" airhandlers report blower RPM. Indoor Airflow CFM appears to update more frequent than 0316. | 
   | 0307  | AirHandler07 | airhandler | uint8 hum_status; unknown[3] | On my Bryant 987M, hum_status is 0x00 when connected humidifer is off, 0x01 when humidifier on
@@ -15,6 +17,7 @@ Entire registers are read or written at once. Most read and write requests origi
   | 0402  | Furnace | 987M furnace | unknown[31]; uint8 gas_valve_percent; unknown[1] | gas_valve_percent (on a 987M) contains the percentage-open status of the furnace gas valve between 40 and 100%. it does NOT go to 0 when the gas valve is closed; you have to look at the 'state' variable in 0316 for that. |
   | 0604  | OutdoorUnit6 | compressor | unknown[2], uint16 compressor_rpm, *more unknowns* | Compressor RPM (observed on 186CNV cooling-only outdoor unit) |
   | 0604 | OutdoorUnit2 | compressor | uint16 target_compressor_rpm, uint16 actual_compressor_rpm, *more unknowns* | Compressor RPM (observed on 189BNV cooling-only outdoor unit) |
+  | 060e | OutdoorUnit2 | compressor | uiint8 outdoor_unit_stage; *many unknowns* | |
   | 3b02 | TStatCurrentParams | thermostat | uint8 temp_for_zone[8], humidity_for_zone[8], unknown; int8 outdoor_air_temp; uint8 unoccupied_zones_bitmap, mode, unknown[5], zone_displayed |
   | 3b03 | TStatZoneParams    | thermostat | uint8 fanmode_for_zone[8], zones_holding_bitmap, heat_setpoint_for_zone[8], cool_setpoint_for_zone[8], humidity_setpoint_for_zone[8], fan_auto_config, unknown; uint16 hold_duration_for_zone[8]; char name_for_zone[8][12] |
   | 3b04 | TStatVacationParams | thermostat | uint8 vacation_active; uint16 days_times7; uint8 mintemp, maxtemp, minhumidity, maxhumidity, fanmode |
