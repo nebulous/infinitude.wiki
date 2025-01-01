@@ -163,5 +163,18 @@ nohup /home/hvac/infinitude/infinitude daemon -l http://*:80 > /dev/null 2>&1 < 
     ```
 
 If something goes awry and you need to reset the pi485, you can execute `gpio write 1 0; sleep 3; gpio write 1 1` and it will toggle the power.
+# Installing Infinitude on Rasbian Troubleshooting- Common Issues
+## Please be aware that these issues and fixes were encountered/ utilized on an infinity touch Series B. These may work on other versions however I can't confirm.
+
+### Settings that must be changed on the wall controll
+On your wall control open the wifi menu and scroll down to the proxy settings.
+Change the "Use Proxy Server" to yes and set the proxy server address to that of your RasPi
+Set the proxy server port to 03000
+
+Assuming you have followed the above steps, on a device on the same network as your Pi acces http://<your pi ip address>:3000/
+
+## IMPORTANT NOTES
+Your thermostat and pi MUST be on the same network.
+If using an IoT network, infinitude will NOT work if you have client device isolation or a similar function enabled.
 
 
