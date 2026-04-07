@@ -1,24 +1,37 @@
-Here's a tutorial to configure Infinitude proxy container(s) using the Portainer Home Assistant add-on:
+## Overview
 
-1) Install the Portainer add-on. Home Assistant no longer officially supports the Portainer add-on, but you can install using an unofficial version using the instructions found [here](https://github.com/alexbelgium/hassio-addons/tree/master/portainer). Home Assistant will notify you that it's not supported, but everything including updates continue to work (i.e. you can ignore the message). Of course, you should only make the changes necessary to add the Infinitude containers (i.e. do not touch other containers) if you wish to meet the intent of the notification.
-2) Launch Portainer and continue with the applicable step (3) below...
+Infinitude runs as a Docker container on your Home Assistant instance, proxying traffic between your thermostat and Carrier's servers. The [Infinitude Beyond](https://github.com/MizterB/homeassistant-infinitude-beyond) custom component provides native Home Assistant integration.
 
-If you intend to run a single instance of the Infinitude proxy, follow these instructions:
+## Install Infinitude via Docker
 
-3) Navigate to Containers -> Add Container
-4) Enter nebulous/infinitude:latest for the "Image"
-5) Click "Network" under "Advanced container settings" and change the network type to "host"
-6) Click "Restart Policy" and set it to "Unless Stopped"
-7) Click "Deploy the container" and continue with step (8) below
+### Single Thermostat
 
-If you intend to run two or more instances of the Infinitude proxy, follow these instructions:
+Using Portainer (install from [alexbelgium/hassio-addons](https://github.com/alexbelgium/hassio-addons/tree/master/portainer)):
 
-3) On the left menu, click "Stacks"
-4) Click "+ Add Stack"
-5) Enter a name like "infinitude_stack" in the name field
-6) Copy/paste the following into the Web editor field, duplicate the second entry and change 3001 to 3002 as necessary for a third instance, and change the "infinitude_###" values to your preference:
+1. Navigate to Containers -> Add Container
+2. Image: `nebulous/infinitude:latest`
+3. Network: set to **host**
+4. Restart Policy: **Unless Stopped**
+5. Deploy
 
+Or via SSH / Terminal & SSH add-on:
+
+```bash
+docker run -d \
+  --name infinitude \
+  --restart unless-stopped \
+  --network host \
+  -v /mnt/data/supervisor/share/infinitude/state:/infinitude/state \
+  -e APP_SECRET='your-secret-here' \
+  -e PASS_REQS='300' \
+  nebulous/infinitude
 ```
+
+### Multiple Thermostats (docker-compose)
+
+In Portainer Stacks, create a stack with:
+
+```yaml
 version: "2.1"
 
 services:
@@ -27,12 +40,10 @@ services:
     hostname: infinitude_one
     image: nebulous/infinitude:latest
     network_mode: host
-    ports:
-      - "3000:3000"
     volumes:
       - /mnt/data/supervisor/share/infinitude_3000/state:/infinitude/state
     environment:
-      - APP_SECRET=Pogotudinal
+      - APP_SECRET=your-secret-here
       - PASS_REQS=300
       - MODE=Production
     restart: always
@@ -47,25 +58,51 @@ services:
     volumes:
       - /mnt/data/supervisor/share/infinitude_3001/state:/infinitude/state
     environment:
-      - APP_SECRET=Pogotudinal
+      - APP_SECRET=your-secret-here
       - PASS_REQS=300
       - MODE=Production
     restart: always
 ```
 
-7) Click "Deploy the stack"
-8) Set the proxy address on your thermostat(s) to the IP address of Home Assistant. Set the port to 3000 (3001 for thermostat #2, etc.)
-9) Navigate to http://ip.of.homeassistant:3000 to verify Infinitude is running and that you can see your thermostat state
-10) Install this custom component: https://github.com/MizterB/homeassistant-infinitude
-11) Configure according to [these instructions](https://github.com/MizterB/homeassistant-infinitude#configuration). For multiple thermostats, you can have multiple list entries to look something like this:
+## Configure Thermostat Proxy
 
-```
+On each thermostat wall control:
+
+1. Open Wi-Fi menu -> Advanced Settings -> Proxy
+2. Set "Use Proxy Server" to **Yes**
+3. Set proxy server address to your Home Assistant IP
+4. Set proxy port to **3000** (3001 for second thermostat, etc.)
+
+Verify by navigating to `http://<HA-IP>:3000` in a browser.
+
+## Install Home Assistant Integration
+
+### Infinitude Beyond (Recommended)
+
+The actively maintained [Infinitude Beyond](https://github.com/MizterB/homeassistant-infinitude-beyond) custom component adds proper Home Assistant support including config flow:
+
+1. Install via **HACS** (Home Assistant Community Store):
+   - Add the repository as a custom integration in HACS
+   - Or download and place in `custom_components/infinitude_beyond/`
+2. Restart Home Assistant
+3. Go to **Settings > Devices & Services > Add Integration**
+4. Search for "Infinitude Beyond"
+5. Enter your Infinitude host and port (e.g., `localhost:3000`)
+6. Follow the config flow to set up your zones
+
+This replaces the legacy YAML-based `infinitude` platform.
+
+### Legacy YAML Configuration
+
+The older [homeassistant-infinitude](https://github.com/MizterB/homeassistant-infinitude) integration uses YAML configuration. For multiple thermostats:
+
+```yaml
 climate:
     # Thermostat 1
   - platform: infinitude
     host: localhost
     port: 3000
-    zone_names: # If your thermostat's zoning is enabled, recommend setting the zone names on the thermostat and leaving the zone entries blank (total zones must still match hyphens)
+    zone_names:
       -
       -
       -
@@ -75,7 +112,14 @@ climate:
     host: localhost
     port: 3001
     zone_names:
-      - Thermostat 2 # Change to your preference
+      - Thermostat 2
 ```
-12) Reboot your Home Assistant system (Settings > System > Hardware > 3 dots menu > Reboot system)
-13) Verify that you can now control your thermostat(s) from Home Assistant
+
+**Note:** The legacy integration is superseded by Infinitude Beyond, which uses the modern config flow approach.
+
+## Verify
+
+After setup, check that you can:
+- See thermostat state at `http://<HA-IP>:3000`
+- Control temperature from Home Assistant's climate entity
+- See zone temperatures, humidity, and mode in HA dashboard

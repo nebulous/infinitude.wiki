@@ -1,91 +1,127 @@
-This guide covers basic installation of Infinitude and it's dependencies on a [Raspbian](https://www.raspberrypi.org/downloads/raspbian/) linux system.
+This guide covers installation of Infinitude on a Raspberry Pi.
 
-For the purposes of this guide the following assumptions are made:
-* You have a Raspbian image setup, configured, and running on a raspberry pi.
-* You are logging in as a non-root user, with sudo access. (for example, the default 'pi' user)
+## Docker Installation (Recommended)
 
-## Install Dependencies
+The easiest way to run Infinitude on a Raspberry Pi is using the pre-built Docker image, which supports ARM architectures out of the box.
 
-From a command line, execute the following:
+### Install Docker
+
+```bash
+curl -fsSL https://get.docker.com | sh
+sudo usermod -aG docker $USER
+# Log out and back in for group change to take effect
 ```
+
+### Run Infinitude
+
+```bash
+# Create a directory for persistent state
+mkdir -p ~/infinitude-state
+
+# Run with serial port (if using USB RS485 adapter)
+docker run -d \
+  --name infinitude \
+  --restart unless-stopped \
+  -v ~/infinitude-state:/infinitude/state \
+  -p 3000:3000 \
+  -e APP_SECRET='your-secret-here' \
+  -e PASS_REQS='1020' \
+  -e SERIAL_TTY='/dev/ttyUSB0' \
+  --device /dev/ttyUSB0:/dev/ttyUSB0 \
+  nebulous/infinitude
+
+# Run with network serial bridge (e.g., USR-TCP232)
+docker run -d \
+  --name infinitude \
+  --restart unless-stopped \
+  -v ~/infinitude-state:/infinitude/state \
+  -p 3000:3000 \
+  -e APP_SECRET='your-secret-here' \
+  -e PASS_REQS='1020' \
+  -e SERIAL_SOCKET='192.168.1.42:23' \
+  nebulous/infinitude
+```
+
+Or use docker-compose with the included `docker-compose.yaml`:
+
+```bash
+git clone https://github.com/nebulous/infinitude.git
+cd infinitude
+docker-compose up -d
+```
+
+### Configuration
+
+Environment variables:
+
+| Variable | Description |
+| --- | --- |
+| `APP_SECRET` | Cookie signature string |
+| `PASS_REQS` | Min seconds between Carrier server requests (0 = never) |
+| `MODE` | `production` (default) or `development` |
+| `SERIAL_TTY` | RS485 device (e.g., `/dev/ttyUSB0`) |
+| `SERIAL_SOCKET` | TCP/RS485 bridge (e.g., `192.168.1.42:23`) |
+| `LOGLEVEL` | Minimum log severity |
+| `SCAN_THERMOSTAT` | Enable continuous thermostat table scanning |
+
+---
+
+## Manual Installation
+
+If you prefer to install from source without Docker, these are the basic requirements.
+
+### Install Dependencies
+
+```bash
 sudo apt-get update && sudo apt-get upgrade
-sudo apt-get install cpanminus libchi-perl libmojolicious-perl libdatetime-perl libxml-simple-perl libmoo-perl libjson-maybexs-perl libjson-perl libhash-asobject-perl libdata-parsebinary-perl libdigest-crc-perl libcache-perl libtest-longstring-perl libio-pty-perl
-cpanm -S IO::Termios
+sudo apt-get install cpanminus libchi-perl libmojolicious-perl libdatetime-perl \
+  libxml-simple-perl libmoo-perl libjson-maybexs-perl libjson-perl \
+  libhash-asobject-perl libdata-parsebinary-perl libdigest-crc-perl \
+  libcache-perl libtest-longstring-perl libio-pty-perl
+cpanm IO::Termios   # optional, for RS485 serial monitoring
 ```
 
-The first line, `sudo apt-get update && sudo apt-get upgrade` makes sure you've got the latest packages installed.
-The second line pulls in all the upstream dependencies you'll need to run Infinitude.
+### Clone and Install
 
-## Installing Infinitude
-### Clone (download) the Infinitude code
-The easiest way to do this is to pull down the master branch of the git repository into your user's home directory.
-The following commands will get things going:
-```
+```bash
 sudo apt-get install git
 cd ~
 git clone https://github.com/nebulous/infinitude.git
-chmod +x ./infinitude/infinitude
+cd infinitude
+chmod +x ./infinitude
+cpanm --installdeps .
 ```
 
-The first line makes sure you have the 'git' source code management tool installed.
-The second line downloads the infinitude code from this github repository.
-The third line makes the infinitude script executable.
+### Initial Test Run
 
-### Ensure dependencies are all installed
-```
-cd ~/infinitude
-cpanm -S --installdeps .
-```
-
-### Initial start / test run
-Starting Infinitude for the first time functions as a smoke-test to make sure we have all the dependencies, and will create the configuration file you'll need to edit to add a Weather Underground API key or to change your serial device.
-
-To run infinitude:
-```
+```bash
 cd ~/infinitude
 ./infinitude daemon -m production
 ```
-To stop the process and return to a command line, type ctrl-c.
 
-By default, Infinitude will start up and listen on port 3000 of all your network interfaces.
-If you'd like to change the port (or ip interface) Infinitude listens on, use the `-l` command line argument like so:
+By default, Infinitude listens on port 3000. To change the port or interface:
 
-```
-./infinitude daemon -m production -l http://192.168.1.232:80
-```
-This would start infinitude bound to the 192.168.1.232 interface, on port 80.
-
-If you want to bind to 'all' the available network interfaces, use a `*`.
-```
+```bash
 ./infinitude daemon -m production -l http://*:80
 ```
 
-### Changing settings
-Once you've run infinitude you'll find a file in the `infinitude` directory named `infinitude.json`.
-If you're not familiar with JSON, don't fret. It's just a text file. You can open it up with a text editor and 
-set the "serial\_tty" to something other than the defaults.
+Stop with ctrl-c.
 
-If you plan to use the Raspberry Pi UART, you'll need to change the `"serial_tty":"/dev/ttyUSB0"` portion to `"serial_tty":"/dev/ttyAMA0"`.  If you **do not plan** to use the Pi UART, you should change "serial_tty":"/dev/ttyUSB0"` to `"serial_tty":""`. See the notes below on using the Pi UART.
+### Configuration
 
+Edit `infinitude.json` to set your serial device:
+
+```bash
+nano ~/infinitude/infinitude.json
 ```
-nano ./infinitude/infinitude.json
-```
-Then, edit your file, when done, press `ctrl-x`, answer `y` when you're asked if you want to save, and press `enter` to accept the current file name.
 
-To test things out, you can just start up Infinitude again and make sure things work as expected.
+For Pi UART: set `"serial_tty": "/dev/ttyAMA0"`.
+If not using serial: set `"serial_tty": ""`.
 
-Over time, Infinitude can write a large number of entries to logs which consumes memory and could eventually result in a lot of swapping (contributing to SD card failure). You can observe the memory usage using the `top` command and entering `shift-M` to sequence the listed processes by top memory use. It might be good to check this periodically after install.  Infinitude will show up as a perl process. Without providing specific recommendations here, consider limiting journalctl on the pi. That can be done by size, relative date, or setting it to volatile.  (Log entries can be found in /var/log/daemon.log) 
+### Run as a systemd Service
 
-### Starting Infinitude at boot-up.
-Once you've run Infinitude and are happy with your settings, we can create a new systemd service file which will start Infinitude at boot.
+Create `/etc/systemd/system/infinitude.service`:
 
-To create the new systemd service, use the following command to open up the command line editor so we can create the codes for the service. The systemd services are located in `/etc/systemd/system/`
-
-```
-sudo nano /etc/systemd/system/infinitude.service
-```
-This will open up a blank editor named infinitude.service
-Add the following code:
 ```
 [Unit]
 Description=Infinitude HVAC control
@@ -93,8 +129,9 @@ After=network-online.target
 
 [Service]
 Type=simple
-WorkingDirectory=/your/infinitude/path
-ExecStart=/your/infinitude/path/infinitude daemon -l http://:80
+User=pi
+WorkingDirectory=/home/pi/infinitude
+ExecStart=/home/pi/infinitude/infinitude daemon -l http://:80
 Restart=always
 RestartSec=17
 
@@ -102,79 +139,49 @@ RestartSec=17
 WantedBy=multi-user.target
 ```
 
-Again, to exit the nano editor, press ctrl-x, type `Y` to save, and `enter` to accept the existing file name.
+Enable and start:
 
-In the example above, Infinitude is started up binding to all available network interfaces on port 80. You can change port 80 to the port of your choice
-
-Due to a problem with Raspbian reporting the network-online before the network interface is actually up: The restart portion of the code will give systemd another chance at starting Infinitude. https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=868650
-
-Then run the following to enable the infinitude service
-```
+```bash
 sudo systemctl enable infinitude
-```
-The next time your pi starts up, infinitude should run automatically.
-
-You can see if infinitude is running with the following command:
-```
-ps -ef | grep 'infinitude'
+sudo systemctl start infinitude
 ```
 
-The command should list out any processes with 'infinitude' in the command line.
+Over time, Infinitude can write a large number of log entries. Consider limiting journalctl by size or setting it to volatile storage. Logs appear in `/var/log/daemon.log`.
 
-An example of the last command output (if things succeed) would look like this.
-```
-hvac@hvacpi:~ $ ps -ef | grep 'infinitude'
-root      1101     1 79 00:02 ?        00:00:01 perl /home/hvac/infinitude/infinitude daemon -l http://*:80
-hvac      1107   919  0 00:02 pts/0    00:00:00 grep --color=auto infinitude
-```
+## Using the UART with RS485
 
-The next time your Pi boots, infinitude should be running.
+To connect directly to the Carrier ABCD bus from a Raspberry Pi, you need a UART-to-RS485 adapter. The [pi485](https://github.com/bvarner/pi485) project provides hardware designs for this.
 
-## Using the UART
+### Configure the UART
 
-In order to use the UART, you'll need some hardware to convert the UART TTL serial signals to RS-485.
-The [pi485](https://github.com/bvarner/pi485) repository has published some hardware designs to fill this need.
+1. **Disable serial console:**
+   ```bash
+   sudo raspi-config
+   # Interface Options -> Serial Port -> No (login shell) -> Yes (hardware port enabled)
+   ```
 
-The following instructions will help you get your raspberry pi and infinitude configured for the UART.
+2. **Enable UART in `/boot/config.txt`:**
+   ```
+   enable_uart=1
+   ```
 
-1. Disable the serial console over the UART.
-    * Run `raspi-config` as the root user.
-    * Select option 7 (Advanced Options)
-    * Select A8 (Serial).
-    * When asked if you'd like a login shell accessible over serial, respond with 'No'.
-2. Enable the UART at boot.
-    * As root, edit the `/boot/config.txt` file, setting `enable_uart=1`.
-    * Example command: `sudo nano /boot/config.txt`
-3. Install wiringpi to control the pi485 power state with a GPIO.
-    * `sudo apt-get install wiringpi`
-4. Edit `/etc/rc.local` to set the TTY for infinitude, turn on the pi485, and start infinitude.
-    * `sudo nano /etc/rc.local`
-    * My script contains the following...
-    ```
-# Set the tty baud rate for the carrier 38400 HVAC system and other options
-stty < /dev/ttyAMA0 38400 -echo -opost -isig -icanon min 1
-# Enable the pi485 by setting GPIO 18 (wiringpi pin #1) as an output, and 'high'.
-/usr/bin/gpio write 1 1
-/usr/bin/gpio mode 1 out
-# start up infinitude
-printf " Starting infinitude\n"
-cd /home/hvac/infinitude
-nohup /home/hvac/infinitude/infinitude daemon -l http://*:80 > /dev/null 2>&1 < /dev/null &
-    ```
+3. **Set baud rate** (Carrier bus runs at 38400):
+   ```bash
+   stty < /dev/ttyAMA0 38400 -echo -opost -isig -icanon min 1
+   ```
 
-If something goes awry and you need to reset the pi485, you can execute `gpio write 1 0; sleep 3; gpio write 1 1` and it will toggle the power.
-# Installing Infinitude on Rasbian Troubleshooting- Common Issues
-## Please be aware that these issues and fixes were encountered/ utilized on an infinity touch Series B. These may work on other versions however I can't confirm.
+See [[Infinity Protocol Hardware]] for recommended RS485 adapters and wiring.
 
-### Settings that must be changed on the wall controll
-On your wall control open the wifi menu and scroll down to the proxy settings.
-Change the "Use Proxy Server" to yes and set the proxy server address to that of your RasPi
-Set the proxy server port to 03000
+## Thermostat Configuration
 
-Assuming you have followed the above steps, on a device on the same network as your Pi acces http://<your pi ip address>:3000/
+On your wall control, open the Wi-Fi menu and scroll to proxy settings:
 
-## IMPORTANT NOTES
-Your thermostat and pi MUST be on the same network.
-If using an IoT network, infinitude will NOT work if you have client device isolation or a similar function enabled.
+1. Set "Use Proxy Server" to **Yes**
+2. Set proxy server address to your Pi's IP address
+3. Set proxy server port to **3000** (or whatever port Infinitude is listening on)
 
+Your thermostat and Pi must be on the same network. If using an IoT/VLAN setup, client device isolation must be disabled.
 
+### Firmware Compatibility
+
+Infinitude is not compatible with thermostat firmware versions newer than 4.05. See [issue #148](https://github.com/nebulous/infinitude/issues/148) for details.

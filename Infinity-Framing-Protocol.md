@@ -59,8 +59,10 @@ Typical function codes:
          length = 3 -- the register number to read
     0x0C WRITE_TABLE_BLOCK -> "WRITE"
          length > 3 bytes -- the first three data bytes are the register number and the remaining bytes are the new contents of the register
-    0x15 NACK -> "NACK"
-         length = 1 and data = 0x0A -- negative acknowledgement: no such table, table not writable, invalid data, function not supported
+    0x15 NACK -> "NACK" (also called "exception")
+         Known exception codes (single data byte):
+           0x04 - Register not served (no device responds to this register address)
+           0x0A - Negative acknowledgement: no such table, table not writable, invalid data, function not supported
 
 Other function codes:
 
@@ -74,4 +76,8 @@ Other function codes:
 
 In observation, the thermostat (device 2001 or 1F01) always initiates a READ(0x0B) or WRITE(0x0C), and the response is always ACK06(0x06) or NAK(0x15). There is an instance of Device 0x4001 sending a READ(0x0B) frame to 0x4101, but it is unknown what this is for, as there is no response.
 
-The thermostat regularly broadcasts (destination address F1F1) the date and time. A touch thermostat with source address 1F01 was reported to make additional broadcasts at startup time.
+The SAM (0x92) also initiates reads and writes when present. The SAM writes register 3B03 (sam_zones) to the thermostat after processing ASCII commands, and the thermostat responds with 3B0E writes (acknowledgment). The SAM continuously reads registers 3C14, 3C0C, 3C0D, 3003, 3005 from the thermostat, which consistently respond with exception 0x04 (register not served). These may be SAM-internal registers.
+
+During a 10.5-hour passive capture, all 54,076 exception frames were thermostat->SAM with data byte 0x04. These correlate 1:1 with SAM reads of registers the thermostat does not serve (3C14, 3C0D, 3C0C, 3005, 3003, 3104, 0104, 0420, 0202).
+
+The thermostat regularly broadcasts (destination address F1F1) the date and time (registers 0202/0203) approximately every 60-90 seconds. A touch thermostat with source address 1F01 was reported to make additional broadcasts at startup time.
