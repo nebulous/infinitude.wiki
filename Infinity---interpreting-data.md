@@ -72,27 +72,61 @@ The thermostat maintains a local cache of SAM data in its SAMINFO table (0x3B). 
 | 030D | 7 bytes | r | SAM status bytes |
 | 3B02 | 29 bytes | rw | System state: temperatures, humidity, time, mode, occupancy |
 | 3B03 | 150 bytes | rw | Zone settings: setpoints, fan modes, hold, zone names, override state |
-| 3B04 | 11 bytes | rw | Vacation settings |
+| 3B04 | 11 bytes | rw | Vacation setting |
 | 3B05 | 11 bytes | rw | Filter, UV, humidifier life percentage |
 | 3B06 | 52 bytes | rw | Dealer info and configuration |
+| 3B07-3B0D | 163 bytes each | rw | Schedules (non-Touch thermostats only): 7 1-day schedules each having 8 zones x 4 time periods x (start_time, heat_setpoint, cool_setpoint, fan option) |
 | 3B0E | 1 byte | w | Activity acknowledgment (thermostat writes 0x01) |
 
 ### SAM->Thermostat Notification Mechanism
 
-After accepting an ASCII zone command, the SAM actively **writes register 3B03 (150 bytes) to the thermostat** on the ABCD bus. The thermostat acknowledges by writing 3B0E (value 0x01) back to the SAM. This is the primary change notification mechanism -- the thermostat does not discover changes through polling alone.
+After accepting an ASCII zone command, the SAM actively **writes one of the registers 3B03-3B0D to the thermostat** on the ABCD bus. The thermostat acknowledges by writing 3B0E (value 0x01) back to the SAM. This is the primary change notification mechanism -- the thermostat does not discover changes through polling alone.
 
-3B03 key payload fields (byte offsets within the 150-byte register):
+Registers that SAM writes settings into start with a 3-byte header containing flags that indicate which fields' and zones' data in the row are being changed.  All other data on write is ignored and values for zones and fields not mentioned in the flags are left unchanged.  **We observe that the SAM does not always initialize field positions that will be ignored, instead leaving previous irrelevant buffer contents in place, which can look confusing.**
+
+These same registers can be read from the thermostat; on read, the 3 header bytes will all be `00` and data from all fields and zones will be populated.
+
+Fields designated as a zone bitmap use a uint8 value where each bit represents one zone; zone 1 as `01` thru zone 8 as `80`.  One a single-zone system, only the zone 1 bit position will be used.
+
+#### 3B02: System State
+
+This row is used to read and write current state data; some fields (current temps and humidity) are read-only.
 
 | Byte offset | Size | Field | Notes |
 |-------------|------|-------|-------|
-| 0-1 | 2 | Header | Always `00 00` |
-| 2 | 1 | Flags | `0x08` = normal, `0x80` = override active |
-| 3-19 | 17 | Module name | e.g. "TEM ACCESS MODULE" |
-| 39 | 1 | Override timer | `0x00` = no override, `0x14` = active (encoding TBD) |
-| 48-71 | 24 | Firmware | Software version and model |
-| 80-115 | 36 | Serial numbers | Device serial numbers |
-| 120 | 1 | Checksum? | Constant observed |
-| 128-143 | 16 | Zone data | Per-zone values |
+| 0 | 1 | Flag: zone written | `00` on a one-zone system or for non-zoned field, or zone bitmap to select affected zones |
+| 1-2 | 2 | Flags: fields written | bit flags indicating which field(s) have been populated with values to write; bit positions listed below |
+| 3-10 | 8 | Current temperature (8-zone int8 array) | Current temperature in degrees, for each of 8 zones (read only) |
+| 11-18 | 8 | Current humidity (8-zone int8 array) | Current humidity in %RH, for each of 8 zones (read only) - there is only one humidity sensor so all 8 values are always the same |
+| 19 | 1 | TBD | Unknown |
+| 20 | 1 | Outdoor temp | Outdoor temp in degrees |
+| 21 | 1 | Unoccupied zone flags (bitmap) | Positional bits indicate zones that have been set to Unoccupied (may only be settable on thermostat) |
+| 22 | 1 | Mode | `00`=heat, `01`=cool, `02`=auto, `03`=electric, `04`=heatpump_only, `05`=off; upper bits also indicate heating/cooling and cool stage; flag=`0010` |
+| 23 | 1 | Display schedule period | Number of schedule period currently active on displayed zone (non-Touch only) |
+| 24 | 1 | TBD | Unknown |
+| 25 | 1 | Day of Week | Today's day (0=Sunday); flag=`0080` |
+| 26-27 | 2 | Time of Day | Current time in minutes since 00:00; flag=`0100` |
+| 28 | 1 | Displayed Zone | Zone number currently shown on display; flags=`0200` |
+
+#### 3B03: Zone Settings
+
+The SAM uses this row to get and set values that are different per zone on a zoned system.  Each field contains room for separate values for 8 zones; on a non-zoned system, only the first zone position is significant for each value.  Placeholder data fills all 8 possible zones' positions so the format is the same on any system regardless of zoning.  
+
+(byte offsets within the 150-byte register):
+
+| Byte offset | Size | Field | Notes |
+|-------------|------|-------|-------|
+| 0 | 1 | Flag: zone written | `00` on a one-zone system, or zone bitmap to select affected zones |
+| 1-2 | 2 | Flags: fields written | bit flags indicating which field(s) have been populated with values to write; bit positions listed below |
+| 3-10 | 8 | Fan Mode (8-zone uint8 array) | Fan modes for 8 zones (`00`=auto, `01`=low, `02`=med, `03`=high); flag `0001` |
+| 11 | 1 | Hold Flag (uint8 bitmap) | Positional bit set for any zone on permanent hold; flag `0002` |
+| 12-19 | 8 | Heat Setpoint (int8 array) | Heat setpoint in degrees for 8 zones; flag `0004` |
+| 20-27 | 8 | Cool Setpoint (int8 array) | Cool setpoint in degrees for 8 zones; flag `0008` |
+| 28-35 | 8 | Target Humidity (int8 array) | Target humidity in %RH for 8 zones; all 8 zones set the same and only one target humidity actually; flag `0010` |
+| 36 | 1 | Fan Auto Config | (TBD); flag `0020` |
+| 37 | 1 | Timed Override Flag (bitmap) | positional bit set for any zone on timed override; flag `0040` (but may not be writable - TBD) |
+| 38-53 | 16 | Override Time (uint16 array) | Override time remaining in minutes for 8 zones; flag `0080` but if nonzero, also written with either temp setpoint |
+| 54-149 | 96 | Zone Name (12-byte string array) | 12-byte ascii string name for each of 8 zones; flag `0100` |
 
 ### SAM Polled Registers (from thermostat)
 
