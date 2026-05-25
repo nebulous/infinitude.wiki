@@ -4,9 +4,9 @@ Known-working combinations of thermostat hardware, firmware version, and Infinit
 
 ## Important Firmware Notice
 
-**Infinitude is not compatible with thermostat firmware versions newer than 4.05.** Carrier changed the cloud protocol in newer firmware, breaking Infinitude's interception model. Do **not** update your thermostat past firmware 4.05 if you plan to use Infinitude.
+**Infinitude is not compatible with thermostat firmware versions on some newer models.** Carrier changed the cloud protocol in newer firmware, breaking Infinitude's interception model. Do **not** update your thermostat past firmware 14.02 or 4.05 (version numbers differ depending on hardware) if you plan to use Infinitude.
 
-If your thermostat has already been updated past 4.05, you cannot downgrade through normal means. See [Issue #369](https://github.com/nebulous/infinitude/issues/369) for discussion.
+If your thermostat has already been updated past 4.05, you cannot downgrade through normal means. See [Issue #369](https://github.com/nebulous/infinitude/issues/148) for discussion.
 
 ## Thermostats
 
