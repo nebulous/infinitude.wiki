@@ -35,7 +35,7 @@ The `-B` suffix indicates the updated hardware revision with a faster CPU (SH726
 |-------|----------|-----------|----------------|--------|-------|
 | SYSTXCCSAM01 | CESR131379-03 | ✅ | ✅ | nebulous | Primary SAM for development and testing. ASCII protocol fully documented in `docs/SAM-ASCII-Protocol.md` |
 | SYSTXCCRCT01 | — | ❓ | ❓ | Carrier spec | Listed as SAM-compatible in Carrier documentation |
-| SYSTXNNRCT01 | — | ❓ | ❓ | Carrier spec | Listed as SAM-compatible in Carrier documentation |
+| SYSTXNNRCT01 | CESR131439-04 | ✅ | ✅ | feisley | Tested by feisley and used for comparing native RS485 commands |
 | SYSTXCCRWF01 | — | ❓ | ❓ | Carrier spec | Listed as SAM-compatible in Carrier documentation |
 
 ## Equipment (Bus Devices)
