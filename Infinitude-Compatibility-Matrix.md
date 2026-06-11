@@ -18,6 +18,7 @@ If your thermostat has already been updated past 4.05, you cannot downgrade thro
 | SYSTXCCITC01 | SH7267, MRF24WB0MA WiFi | CESR131493-14.01 | ✅ | ✅ | ✅ | wiki | Latest "A" hardware firmware. [Download](http://cacbdpapps.net/marketing/eula/Infinity_Touch_V1401-0130_h-eula.html) |
 | SYSTXCCITC01-B | SH7269, WL1835 WiFi | CESR131493-14.02 | ✅ | ✅ | ✅ | nebulous | Primary development target. Register map documented in `docs/Register-Map.md` |
 | SYSTXCCITC01-B | SH7269, WL1835 WiFi | CESR131626-01.30 | ❓ | ❓ | ❓ | wiki | "B" hardware firmware. [Download](http://cacbdpapps.net/marketing/eula/Infinity_Touch_V1401-0130_h-eula.html) |
+| SYSTXCCITC01-B | SH7269, WL1835 WiFi | CESR131626-04.79 | X | ✅ | ✅ | feisley | Latest software as of 2026-06. Does not support infinitude proxy but responds to SAM and SAM emulation.
 
 The `-B` suffix indicates the updated hardware revision with a faster CPU (SH7269 at 266 MHz vs SH7267 at 144 MHz) and a Texas Instruments WL1835 WiFi module replacing the Microchip MRF24WB0MA. The Bryant equivalent is SYSTXBBECC01-B. Both revisions run the same firmware family (CESR131493) and are functionally identical from Infinitude's perspective.
 
