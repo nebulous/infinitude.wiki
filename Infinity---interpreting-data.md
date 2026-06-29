@@ -25,10 +25,10 @@ Each device class uses a fixed high nibble with instance index (0-F) in the low 
 
   | Register | Our Name  | Device Type | Fields | Notes |
   | ----- | ------------ | ----------- | ------ | ----- |
-  | 0104  | DeviceInfo   | all         | char module_name[48], firmware_version[16], model_number[20], serial_number[36] | Row 4 of table 0x01 (DEVCONFG) |
+  | 0104  | DeviceInfo   | all         | char device[24], location[24], software[16], model[20], reference[12], serial[24] (120 bytes) | Row 4 of table 0x01 (DEVCONFG) |
   | 0202  | SysTime      | thermostat  | uint8 hour, minute | Stat writes every minute to broadcast address F1F1. Payload: HH MM SS |
   | 0203  | SysDate      | thermostat  | uint8 day, month, year | Written to broadcast. Payload: DD MM YY |
-  | 0302  | OutdoorUnit2 | compressor | unknown[2]; uint16 outdoor_air_temp*16, unknown[2]; uint16 outdoor_coil_temp*16; unknown[2]; uint16 suction_temp*16; unknown[2]; uint16 superheat_temp*16; unknown[2]; uint16 unknown_temp*16; unknown[2]; uint16 discharge_temp*16 | Observed on 24VNA9. Based on pattern, 1st unknown byte may be Temp Unit (degF=01)? |
+  | 0302  | OutdoorUnit2 | compressor | unknown[2]; uint16 outdoor_air_temp*16, unknown[2]; uint16 outdoor_coil_temp*16; unknown[2]; uint16 suction_temp*16; unknown[2]; uint16 superheat_temp*16; unknown[2]; uint16 unknown_temp*16; unknown[2]; uint16 discharge_temp*16 | Observed on 24VNA9. Temperatures are uint16 BE in 16ths of a degree F regardless of the configured display unit; the leading bytes are not a unit flag. |
   | 0303  | OutdoorUnit2 | compressor | unknown[2]; uint16 suction_pressure*16 | Observed on 24VNA9. Units of psi |
   | 0304  | OutdoorUnit2 | compressor | unknown[7]; uint8 line_voltage; unknown[8]; byte[10] cycles 0xEF-0xF5 | Possible operating mode byte at offset 10 |
   | 0305  | AirHandler05 | airhandler | unknown[2]; varies | Observed writes from thermostat to IndoorUnit |
@@ -95,11 +95,12 @@ This row is used to read and write current state data; some fields (e.g. current
 | Byte offset | Size | Field | Notes |
 |-------------|------|-------|-------|
 | 0 | 1 | Flag: zone bitmap | `00` on a one-zone system or for non-zoned field, or zone bitmap to select affected zones |
-| 1-2 | 2 | Flags: fields written | bit flags indicating which field(s) have been populated with values to write; bit positions listed below |
-| 3-10 | 8 | Current temperature (8-zone int8 array) | Current temperature in degrees, for each of 8 zones (read only) |
+| 1 | 1 | metric_units | Display-unit flag common to every table-0x3B register (0=English/°F, 1=Metric/°C). Verified live 2026-06-26. The temperature, humidity, and setpoint fields in table-0x3B registers are encoded in this unit. (The field-write-flag scheme described for 3B03 does not apply here.) |
+| 2 | 1 | reserved | 0x00 observed |
+| 3-10 | 8 | Current temperature (8-zone int8 array) | Current temperature in the configured display unit, for each of 8 zones (read only) |
 | 11-18 | 8 | Current humidity (8-zone int8 array) | Current humidity in %RH, for each of 8 zones (read only) - there is only one humidity sensor so all 8 values are always the same |
 | 19 | 1 | TBD | Unknown |
-| 20 | 1 | Outdoor temp | Outdoor temp in degrees |
+| 20 | 1 | Outdoor temp | Outdoor air temperature in the configured display unit |
 | 21 | 1 | Unoccupied zone flags (bitmap) | Positional bits indicate zones that have been set to Unoccupied (may only be settable on thermostat) |
 | 22 | 1 | Mode | `00`=heat, `01`=cool, `02`=auto, `03`=electric, `04`=heatpump_only, `05`=off; upper bits also indicate heating/cooling and cool stage; flag `0010` |
 | 23 | 1 | Display schedule period | Number of schedule period currently active on displayed zone (non-Touch only) |
@@ -332,7 +333,7 @@ SAM AI PARMS table (0x3B) row map:
 | 5 | 11 | rw | 3B05 | sam_accessories |
 | 6 | 52 | rw | 3B06 | sam_dealer |
 | 7-13 | 163 | rw | 3B07-3B0D | Unknown |
-| 14 | 163 | rw | 3B0E | sam_activity (acknowledgment) |
+| 14 | 1 | w | 3B0E | sam_activity (acknowledgment) |
 
 ### Other Devices
 
@@ -344,13 +345,13 @@ SAM AI PARMS table (0x3B) row map:
 
 ## Polling Frequency
 
-Approximate read intervals observed during a 10.5-hour passive capture:
+Relative read frequencies observed during a passive capture:
 
 | Frequency | Registers |
 |-----------|-----------|
-| ~0.5-1 second | SAM reads of 3C0C, 3C0D, 3C14, 3003, 3005 (continuous, all exception responses) |
-| ~30 seconds | 0302, 0303, 0306, 030A, 0604, 060E, 061F, 0104 |
-| ~60 seconds | 030D, 0304, 030E, 0310, 0311, 0316, 0402, 0404, 0409, 040D, 0602, 060A, 0625 |
-| ~60-90 seconds | 0202 (time), 0203 (date) via broadcast |
+| Continuous | SAM reads of 3C0C, 3C0D, 3C14, 3003, 3005 (all exception responses) |
+| Frequent | 0302, 0303, 0306, 030A, 0604, 060E, 061F, 0104 |
+| Regular | 030D, 0304, 030E, 0310, 0311, 0316, 0402, 0404, 0409, 040D, 0602, 060A, 0625 |
+| Occasional | 0202 (time), 0203 (date) via broadcast |
 
 ## Endnotes

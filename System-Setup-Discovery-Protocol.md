@@ -244,7 +244,7 @@ IndoorUnit (`0x40`), OutdoorUnit2 (`0x52`), and SAM (`0x92`) are already known f
 
 ## Steady-State Polling Cycle
 
-After setup, the thermostat repeats this cycle approximately every **4–6 seconds**:
+After setup, the thermostat repeats this cycle continuously:
 
 ```
 ┌─ READ 0104 from IndoorUnit ──────────── device identification
@@ -318,13 +318,14 @@ The SAM cycles through these registers, polling the thermostat approximately eve
 ```
 Offset  Len  Field
 0       3    Register header: 00 01 04
-3       50   Device name (ASCII, null-padded)
-53      16   Software version (ASCII)
-69      20   Model number (ASCII, null-padded)
-89      12   Serial number (ASCII)
-101     24   Reference (ASCII, null-padded)
+3       24   Device name (ASCII, null-padded)
+27      24   Location (ASCII, null-padded)
+51      16   Software version (ASCII)
+67      20   Model number (ASCII, null-padded)
+87      12   Reference (ASCII, null-padded)
+99      24   Serial number (ASCII, null-padded)
 ```
-Total payload: 125 bytes (3 header + 122 data). Frame LEN = `0x7b` (123).
+Total payload: 123 bytes (3 header + 120 data). Frame LEN = `0x7b` (123).
 
 **Register `0x030d` (sam_status):**
 

@@ -6,7 +6,7 @@ Known-working combinations of thermostat hardware, firmware version, and Infinit
 
 **Infinitude is not compatible with thermostat firmware versions on some newer models.** Carrier changed the cloud protocol in newer firmware, breaking Infinitude's interception model. Do **not** update your thermostat past firmware 14.02 or 4.05 (version numbers differ depending on hardware) if you plan to use Infinitude.
 
-If your thermostat has already been updated past 4.05, you cannot downgrade through normal means. See [Issue #369](https://github.com/nebulous/infinitude/issues/148) for discussion.
+If your thermostat has already been updated past 4.05, you cannot downgrade through normal means. See [Issue #148](https://github.com/nebulous/infinitude/issues/148) for discussion.
 
 ## Thermostats
 
@@ -16,7 +16,7 @@ If your thermostat has already been updated past 4.05, you cannot downgrade thro
 |-------|----------|----------|------------|-----------|--------|--------|-------|
 | SYSTXCCITC01 | SH7267, MRF24WB0MA WiFi | CESR131493-12 | ✅ | ✅ | ✅ | wiki | Firmware [download available](http://cacbdpapps.net/marketing/eula/Infinity_Touch_V12_h-eula.html) |
 | SYSTXCCITC01 | SH7267, MRF24WB0MA WiFi | CESR131493-14.01 | ✅ | ✅ | ✅ | wiki | Latest "A" hardware firmware. [Download](http://cacbdpapps.net/marketing/eula/Infinity_Touch_V1401-0130_h-eula.html) |
-| SYSTXCCITC01-B | SH7269, WL1835 WiFi | CESR131493-14.02 | ✅ | ✅ | ✅ | nebulous | Primary development target. Register map documented in `docs/Register-Map.md` |
+| SYSTXCCITC01-B | SH7269, WL1835 WiFi | CESR131493-14.02 | ✅ | ✅ | ✅ | nebulous | Primary development target |
 | SYSTXCCITC01-B | SH7269, WL1835 WiFi | CESR131626-01.30 | ❓ | ❓ | ❓ | wiki | "B" hardware firmware. [Download](http://cacbdpapps.net/marketing/eula/Infinity_Touch_V1401-0130_h-eula.html) |
 | SYSTXCCITC01-B | SH7269, WL1835 WiFi | CESR131626-04.79 | X | ✅ | ✅ | feisley | Latest software as of 2026-06. Does not support infinitude proxy but responds to SAM and SAM emulation.
 
@@ -34,7 +34,7 @@ The `-B` suffix indicates the updated hardware revision with a faster CPU (SH726
 
 | Model | Firmware | RS485 Bus | ASCII Protocol | Source | Notes |
 |-------|----------|-----------|----------------|--------|-------|
-| SYSTXCCSAM01 | CESR131379-03 | ✅ | ✅ | nebulous | Primary SAM for development and testing. ASCII protocol fully documented in `docs/SAM-ASCII-Protocol.md` |
+| SYSTXCCSAM01 | CESR131379-03 | ✅ | ✅ | nebulous | Primary SAM for development and testing. ASCII protocol documented on the [[SAM ASCII Protocol]] wiki page |
 | SYSTXCCRCT01 | — | ❓ | ❓ | Carrier spec | Listed as SAM-compatible in Carrier documentation |
 | SYSTXNNRCT01 | CESR131439-04 | ✅ | ✅ | feisley | Tested by feisley and used for comparing native RS485 commands |
 | SYSTXCCRWF01 | — | ❓ | ❓ | Carrier spec | Listed as SAM-compatible in Carrier documentation |
@@ -64,7 +64,7 @@ These don't run Infinitude but coexist on the ABCD bus. Compatibility here means
 
 | Model | Firmware | Registers Observed | Notes |
 |-------|----------|--------------------|-------|
-| SYSTXCC4ZC01 | CESR131331-01 | 0104, 0302, 030D, 0310, 0311, 0319, 3404 | 4-zone controller. Emulation support in `CarBus::ZoneController`. Documented in `docs/feisley-captures/ZONE_CONTROLLER.md` |
+| SYSTXCC4ZC01 | CESR131331-01 | 0104, 0302, 030D, 0310, 0311, 0319, 3404 | 4-zone controller. Emulation support in `CarBus::ZoneController`. Captures contributed by feisley |
 
 ### Sensors
 
